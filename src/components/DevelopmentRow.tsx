@@ -1,8 +1,9 @@
-import { CalendarClock, CheckCircle2 } from 'lucide-react';
+import { CalendarClock, CheckCircle2, StickyNote } from 'lucide-react';
 import type { Development, Theme } from '../types';
 import { useWorkspace } from '../state/workspace';
 import { nextMilestone } from '../lib/filters';
 import { daysBetween, formatDate, relativeDays } from '../lib/dates';
+import { Highlight } from './Highlight';
 import { DevelopmentMeta, ImpactBadge, StatusBadge, ThemeChip, UnreadDot, WatchButton, cx } from './ui';
 
 export function DevelopmentRow({
@@ -10,16 +11,19 @@ export function DevelopmentRow({
   onOpen,
   onTheme,
   dense,
+  highlightQuery,
 }: {
   d: Development;
   onOpen: (id: string) => void;
   onTheme?: (t: Theme) => void;
   dense?: boolean;
+  highlightQuery?: string;
 }) {
   const ws = useWorkspace();
   const next = nextMilestone(d, ws.today);
   const unread = ws.isUnread(d);
   const doneCount = d.actions.reduce((acc, a) => acc + (ws.isActionDone(a.id) ? 1 : 0), 0);
+  const hasNote = Boolean(ws.getNote(d.id).trim());
 
   return (
     <article
@@ -44,11 +48,11 @@ export function DevelopmentRow({
               onClick={() => onOpen(d.id)}
               className="rounded text-left after:absolute after:inset-0 after:content-[''] hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
-              {d.title}
+              <Highlight text={d.title} query={highlightQuery} />
             </button>
           </h3>
           <p className={cx('mt-1 text-xs leading-relaxed text-slate-600', dense ? 'line-clamp-2' : 'line-clamp-3')}>
-            {d.latestUpdate}
+            <Highlight text={d.latestUpdate} query={highlightQuery} />
           </p>
 
           <div className="relative z-10 mt-3 flex flex-wrap items-center gap-1.5">
@@ -64,6 +68,15 @@ export function DevelopmentRow({
               >
                 <CheckCircle2 className="h-3 w-3 text-emerald-600" aria-hidden="true" />
                 {doneCount}/{d.actions.length}
+              </span>
+            )}
+            {hasNote && (
+              <span
+                className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900 ring-1 ring-inset ring-amber-200"
+                title="Has firm assessment note"
+              >
+                <StickyNote className="h-3 w-3 text-amber-700" aria-hidden="true" />
+                Note
               </span>
             )}
           </div>

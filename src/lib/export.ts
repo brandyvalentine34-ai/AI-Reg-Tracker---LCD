@@ -1,4 +1,4 @@
-import type { Development } from '../types';
+import type { ActionItem, Development } from '../types';
 import { MARKETS } from '../data/markets';
 import { APPLICABILITY, IMPACTS, STATUSES, THEMES, TYPES } from './taxonomy';
 import { formatDate } from './dates';
@@ -13,7 +13,8 @@ export function toCSV(rows: (string | number | undefined | null)[][]): string {
   return rows.map((r) => r.map(csvCell).join(',')).join('\r\n');
 }
 
-export function developmentsCSV(list: Development[]): string {
+export function developmentsCSV(list: Development[], notes?: Record<string, string>): string {
+  const includeNotes = notes && Object.keys(notes).length > 0;
   const header = [
     'Market',
     'Title',
@@ -28,6 +29,7 @@ export function developmentsCSV(list: Development[]): string {
     'Effective Date',
     'Latest Update',
     'What It Means for Buy-Side',
+    ...(includeNotes ? ['Firm Assessment Note'] : []),
     'Source URL',
   ];
   const rows = list.map((d) => [
@@ -44,8 +46,44 @@ export function developmentsCSV(list: Development[]): string {
     d.effectiveDate ?? '',
     d.latestUpdate,
     d.buySideImpact,
+    ...(includeNotes ? [notes[d.id] ?? ''] : []),
     d.sourceUrl,
   ]);
+  return toCSV([header, ...rows]);
+}
+
+export interface ActionRegisterEntry {
+  action: ActionItem;
+  development: Development;
+  done: boolean;
+}
+
+export function actionsCSV(entries: ActionRegisterEntry[]): string {
+  const header = [
+    'Status',
+    'Owner',
+    'Recommended Action',
+    'Market',
+    'Development',
+    'Impact',
+    'Regulatory Status',
+    'Next Deadline',
+    'Source URL',
+  ];
+  const rows = entries.map(({ action, development: d, done }) => {
+    const nextDate = d.milestones[0]?.date ?? '';
+    return [
+      done ? 'Completed' : 'Pending',
+      action.owner,
+      action.text,
+      MARKETS[d.market].shortName,
+      d.title,
+      IMPACTS[d.impact].label,
+      STATUSES[d.status].label,
+      nextDate,
+      d.sourceUrl,
+    ];
+  });
   return toCSV([header, ...rows]);
 }
 
@@ -53,6 +91,9 @@ export interface BriefingOptions {
   title: string;
   today: string;
   upcoming: MilestoneEntry[];
+  includeWorkspaceNotes?: boolean;
+  notes?: Record<string, string>;
+  completedActionIds?: Set<string>;
 }
 
 export function briefingMarkdown(list: Development[], opts: BriefingOptions): string {
@@ -84,6 +125,16 @@ export function briefingMarkdown(list: Development[], opts: BriefingOptions): st
     );
     out.push(`**Latest:** ${d.latestUpdate}`, '');
     out.push(`**What it means for us:** ${d.buySideImpact}`, '');
+    if (opts.includeWorkspaceNotes) {
+      const note = opts.notes?.[d.id]?.trim();
+      if (opts.completedActionIds && d.actions.length > 0) {
+        const done = d.actions.filter((a) => opts.completedActionIds!.has(a.id)).length;
+        out.push(`**Action readiness:** ${done} of ${d.actions.length} recommended actions completed`, '');
+      }
+      if (note) {
+        out.push(`**Firm assessment note:** ${note}`, '');
+      }
+    }
     out.push(`**Themes:** ${d.themes.map((t) => THEMES[t].short).join(', ')}`, '');
     out.push(`Source: ${d.sourceUrl}`, '');
   }

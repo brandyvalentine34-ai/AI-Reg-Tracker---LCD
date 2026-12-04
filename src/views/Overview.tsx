@@ -1,12 +1,28 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, BellDot, BriefcaseBusiness, CalendarClock, Flame, Grid3X3, List, Newspaper, Star, Table2 } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  BellDot,
+  BriefcaseBusiness,
+  CalendarClock,
+  CalendarPlus,
+  Flame,
+  Grid3X3,
+  List,
+  Newspaper,
+  Star,
+  Table2,
+} from 'lucide-react';
 import type { Development, Filters, MarketId, SortKey, Theme, UseCaseId, ViewId } from '../types';
 import { USE_CASES, getUseCaseDevelopments } from '../data/useCases';
 import { useWorkspace } from '../state/workspace';
 import { MARKETS, MARKET_ORDER } from '../data/markets';
 import { THEMES, THEME_ORDER } from '../lib/taxonomy';
-import { collectMilestones, sortDevelopments } from '../lib/filters';
-import { addDays, daysBetween, formatDate, relativeDays } from '../lib/dates';
+import { collectMilestones, sortDevelopments, type MilestoneEntry } from '../lib/filters';
+import { addDays, daysBetween, formatDate, quarterKey, relativeDays } from '../lib/dates';
+import { milestonesToICS } from '../lib/calendar';
+import { IS_PREVIEW, exportFile } from '../lib/export';
 import { DevelopmentRow } from '../components/DevelopmentRow';
 import { Flag } from '../components/Flag';
 import { Button, Card, CardHeader, ImpactBadge, PageHeader, cx } from '../components/ui';
@@ -26,6 +42,11 @@ function heatStyle(n: number) {
   if (n === 0) return undefined;
   const s = HEAT_STEPS[Math.min(n, HEAT_STEPS.length) - 1];
   return { backgroundColor: s.bg, color: s.fg };
+}
+
+function bucketQuarter(iso: string): string {
+  const q = quarterKey(iso);
+  return iso >= '2028-01-01' ? '2028+' : q;
 }
 
 function Kpi({
@@ -97,6 +118,8 @@ export function Overview({
 }) {
   const ws = useWorkspace();
   const [mobileMatrix, setMobileMatrix] = useState(false);
+  const [selectedQuarter, setSelectedQuarter] = useState<string | null>(null);
+  const [icsExported, setIcsExported] = useState(false);
   const horizonEnd = addDays(ws.today, 90);
 
   const latest = useMemo(() => sortDevelopments(scoped, 'latest', ws.today).slice(0, 6), [scoped, ws.today]);
@@ -119,6 +142,32 @@ export function Overview({
     for (const d of scoped) for (const t of d.themes) out[`${d.market}:${t}`] = (out[`${d.market}:${t}`] ?? 0) + 1;
     return out;
   }, [scoped]);
+
+  const quarters = useMemo(() => {
+    const map = new Map<string, { key: string; confirmed: number; indicative: number; items: MilestoneEntry[] }>();
+    for (const m of upcoming) {
+      const key = bucketQuarter(m.date);
+      let entry = map.get(key);
+      if (!entry) {
+        entry = { key, confirmed: 0, indicative: 0, items: [] };
+        map.set(key, entry);
+      }
+      if (m.confirmed) entry.confirmed += 1;
+      else entry.indicative += 1;
+      entry.items.push(m);
+    }
+    return Array.from(map.values());
+  }, [upcoming]);
+
+  const maxQuarterCount = useMemo(
+    () => Math.max(1, ...quarters.map((q) => q.items.length)),
+    [quarters],
+  );
+
+  const activeQuarter = useMemo(
+    () => quarters.find((q) => q.key === selectedQuarter) ?? null,
+    [quarters, selectedQuarter],
+  );
 
   return (
     <div className="space-y-6">
@@ -206,9 +255,29 @@ export function Overview({
             title="Upcoming deadlines"
             subtitle="Next milestones, earliest first"
             action={
-              <Button variant="ghost" onClick={() => onBrowse(footprintFilter, 'next_deadline')}>
-                All deadlines <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Button>
+              <div className="flex items-center gap-1">
+                {upcoming.length > 0 && (
+                  <Button
+                    variant="ghost"
+                    title="Export upcoming deadlines to Outlook / Google / Apple Calendar (.ics)"
+                    onClick={() => {
+                      const ics = milestonesToICS(upcoming, {
+                        calendarName: 'AI Regulatory Deadlines',
+                        generatedDate: ws.today,
+                      });
+                      exportFile(`ai-regulatory-deadlines-${ws.today}.ics`, ics, 'text/calendar;charset=utf-8');
+                      setIcsExported(true);
+                      setTimeout(() => setIcsExported(false), 1800);
+                    }}
+                  >
+                    <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                    {icsExported ? (IS_PREVIEW ? 'Copied' : 'Saved') : '.ics'}
+                  </Button>
+                )}
+                <Button variant="ghost" onClick={() => onBrowse(footprintFilter, 'next_deadline')}>
+                  All <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Button>
+              </div>
             }
           />
           <ol className="divide-y divide-slate-100">
@@ -246,6 +315,106 @@ export function Overview({
           </ol>
         </Card>
       </div>
+
+      {/* Multi-Quarter Compliance Horizon Wave */}
+      {quarters.length > 0 && (
+        <Card>
+          <CardHeader
+            title="Multi-quarter compliance horizon"
+            subtitle="Upcoming statutory application dates and supervisory milestones by quarter — select a quarter to inspect"
+            icon={<BarChart3 className="h-4 w-4" aria-hidden="true" />}
+            action={
+              <div className="hidden items-center gap-3 text-xs text-slate-600 sm:flex">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-xs bg-[#071d49]" aria-hidden="true" />
+                  Confirmed
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-xs bg-amber-400" aria-hidden="true" />
+                  Indicative
+                </span>
+              </div>
+            }
+          />
+          <div className="p-4 sm:p-5">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6" role="group" aria-label="Quarterly milestone density">
+              {quarters.map((q) => {
+                const isSelected = activeQuarter?.key === q.key;
+                const confirmedPct = Math.round((q.confirmed / maxQuarterCount) * 100);
+                const indicativePct = Math.round((q.indicative / maxQuarterCount) * 100);
+                return (
+                  <button
+                    key={q.key}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedQuarter(isSelected ? null : q.key)}
+                    className={cx(
+                      'flex flex-col justify-between rounded-xl border p-3 text-left transition-all',
+                      isSelected
+                        ? 'border-[#071d49] bg-blue-50/40 ring-2 ring-[#071d49]'
+                        : 'border-slate-200/80 bg-slate-50/40 hover:border-slate-300 hover:bg-white',
+                    )}
+                  >
+                    <div className="flex items-baseline justify-between gap-1">
+                      <span className="text-xs font-bold text-slate-900">{q.key}</span>
+                      <span className="text-sm font-extrabold text-slate-900 tabular">{q.items.length}</span>
+                    </div>
+
+                    <div className="mt-2.5 flex h-2.5 w-full overflow-hidden rounded-full bg-slate-200/70" aria-hidden="true">
+                      {q.confirmed > 0 && (
+                        <span className="h-full bg-[#071d49]" style={{ width: `${Math.max(confirmedPct, 8)}%` }} />
+                      )}
+                      {q.indicative > 0 && (
+                        <span className="h-full bg-amber-400" style={{ width: `${Math.max(indicativePct, 8)}%` }} />
+                      )}
+                    </div>
+
+                    <p className="mt-2 text-[11px] text-slate-600 tabular">
+                      {q.confirmed} confirmed{q.indicative > 0 ? ` · ${q.indicative} ind.` : ''}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {activeQuarter && (
+              <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5">
+                <div className="mb-2 flex items-center justify-between">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    {activeQuarter.key} milestones ({activeQuarter.items.length})
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedQuarter(null)}
+                    className="text-xs font-semibold text-slate-600 hover:text-slate-900"
+                  >
+                    Close
+                  </button>
+                </div>
+                <ul className="divide-y divide-slate-200/70">
+                  {activeQuarter.items.map((m, idx) => (
+                    <li key={`${m.development.id}-${m.date}-${idx}`}>
+                      <button
+                        type="button"
+                        onClick={() => onOpen(m.development.id)}
+                        className="flex w-full flex-wrap items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-xs transition-colors hover:bg-white"
+                      >
+                        <span className="flex min-w-0 flex-1 items-center gap-2">
+                          <span className="w-20 shrink-0 font-semibold text-slate-900 tabular">{formatDate(m.date)}</span>
+                          <Flag market={m.development.market} size="xs" />
+                          <span className="min-w-0 truncate font-medium text-slate-800">{m.label}</span>
+                          {!m.confirmed && <span className="italic text-amber-800">(indicative)</span>}
+                        </span>
+                        <ImpactBadge impact={m.development.impact} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </Card>
+      )}
 
       <Card>
         <CardHeader
@@ -307,7 +476,6 @@ export function Overview({
           }
         />
 
-        {/* Adaptive Mobile Summary Cards (< md, unless user toggles Matrix table) */}
         {!mobileMatrix && (
           <div className="divide-y divide-slate-100 md:hidden">
             {markets.map((m: MarketId) => {
@@ -354,7 +522,6 @@ export function Overview({
           </div>
         )}
 
-        {/* Full 2D Matrix Table (always shown on md+, optional on mobile) */}
         <div className={cx('overflow-x-auto p-4', !mobileMatrix && 'hidden md:block')}>
           <table className="w-full min-w-[760px] border-separate border-spacing-[3px] text-xs">
             <thead>

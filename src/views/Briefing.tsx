@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, Download, Printer, Settings2 } from 'lucide-react';
+import { CalendarPlus, Check, Copy, Download, Printer, Settings2 } from 'lucide-react';
 import type { Development } from '../types';
 import { useWorkspace } from '../state/workspace';
 import { MARKETS } from '../data/markets';
 import { APPLICABILITY, IMPACTS, STATUSES, THEMES } from '../lib/taxonomy';
 import { collectMilestones, sortDevelopments } from '../lib/filters';
 import { addDays, formatDate } from '../lib/dates';
-import { IS_PREVIEW, briefingMarkdown, downloadFile } from '../lib/export';
+import { milestonesToICS } from '../lib/calendar';
+import { IS_PREVIEW, briefingMarkdown, downloadFile, exportFile } from '../lib/export';
 import { Button, Card, EmptyState, PageHeader } from '../components/ui';
 import { Flag } from '../components/Flag';
 
@@ -29,7 +30,9 @@ export function Briefing({
   const ws = useWorkspace();
   const [days, setDays] = useState(90);
   const [title, setTitle] = useState('AI regulatory update');
+  const [includeNotes, setIncludeNotes] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [icsSaved, setIcsSaved] = useState(false);
 
   const itemsByPeriod = useMemo(
     () =>
@@ -47,9 +50,25 @@ export function Briefing({
     return sortDevelopments(scoped.filter((d) => d.lastUpdated >= since), 'impact', ws.today);
   }, [scoped, days, ws.today]);
 
+  const completedSet = useMemo(() => new Set(ws.completedActions), [ws.completedActions]);
   const upcoming = useMemo(() => collectMilestones(items, ws.today, addDays(ws.today, 180)), [items, ws.today]);
-  const markdown = () => briefingMarkdown(items, { title: title.trim() || 'AI regulatory update', today: ws.today, upcoming });
+
+  const markdown = () =>
+    briefingMarkdown(items, {
+      title: title.trim() || 'AI regulatory update',
+      today: ws.today,
+      upcoming,
+      includeWorkspaceNotes: includeNotes,
+      notes: ws.notes,
+      completedActionIds: completedSet,
+    });
+
   const high = items.filter((d) => d.impact === 'high');
+  const annotatedCount = items.filter((d) => Boolean(ws.notes[d.id]?.trim())).length;
+  const trackedActionsCount = items.reduce(
+    (sum, d) => sum + d.actions.filter((a) => completedSet.has(a.id)).length,
+    0,
+  );
 
   const inputCls =
     'min-h-[38px] w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-2xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20';
@@ -59,9 +78,25 @@ export function Briefing({
       <div className="no-print">
         <PageHeader
           title="Briefing pack"
-          description="Turn tracked developments into a committee-ready update. Copy it into an email, download Markdown, or print to PDF."
+          description="Turn tracked developments into a committee-ready update. Copy it into an email, download Markdown, export deadlines (.ics), or print to PDF."
           actions={
             <>
+              {upcoming.length > 0 && (
+                <Button
+                  onClick={() => {
+                    const ics = milestonesToICS(upcoming, {
+                      calendarName: title.trim() || 'AI Regulatory Deadlines',
+                      generatedDate: ws.today,
+                    });
+                    exportFile(`ai-briefing-deadlines-${ws.today}.ics`, ics, 'text/calendar;charset=utf-8');
+                    setIcsSaved(true);
+                    setTimeout(() => setIcsSaved(false), 1800);
+                  }}
+                >
+                  <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+                  {icsSaved ? (IS_PREVIEW ? 'Copied .ics' : 'Saved .ics') : 'Deadlines .ics'}
+                </Button>
+              )}
               <Button
                 disabled={!items.length}
                 onClick={() =>
@@ -135,6 +170,24 @@ export function Briefing({
               className={inputCls}
             />
           </label>
+
+          <div className="border-t border-slate-100 pt-4">
+            <label className="flex cursor-pointer items-start gap-2.5 text-xs text-slate-700">
+              <input
+                type="checkbox"
+                checked={includeNotes}
+                onChange={(e) => setIncludeNotes(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#071d49]"
+              />
+              <span>
+                <span className="block font-semibold text-slate-900">Include firm notes & action status</span>
+                <span className="mt-0.5 block text-[11px] text-slate-500">
+                  {annotatedCount} note{annotatedCount === 1 ? '' : 's'} · {trackedActionsCount} completed action
+                  {trackedActionsCount === 1 ? '' : 's'} in window
+                </span>
+              </span>
+            </label>
+          </div>
 
           <div className="border-t border-slate-100 pt-4">
             <div className="flex items-center justify-between gap-2">
@@ -234,40 +287,55 @@ export function Briefing({
 
             <section className="mt-8 space-y-6">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">Developments</h3>
-              {items.map((d) => (
-                <div
-                  key={d.id}
-                  className="break-inside-avoid border-l-4 pl-4"
-                  style={{
-                    borderColor: d.impact === 'high' ? '#e11d48' : d.impact === 'medium' ? '#f59e0b' : '#94a3b8',
-                  }}
-                >
-                  <h4 className="text-base font-bold text-slate-900">
-                    <Flag market={d.market} size="md" className="mr-1.5" />
-                    {d.title}
-                  </h4>
-                  <p className="mt-0.5 text-xs text-slate-600">
-                    {d.regulator} · {STATUSES[d.status].label} · {IMPACTS[d.impact].label} ·{' '}
-                    {APPLICABILITY[d.applicability].label} · Updated {formatDate(d.lastUpdated)}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                    <span className="font-semibold text-slate-900">Latest: </span>
-                    {d.latestUpdate}
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
-                    <span className="font-semibold text-slate-900">What it means for us: </span>
-                    {d.buySideImpact}
-                  </p>
-                  <p className="mt-1.5 text-xs text-slate-600">
-                    Themes: {d.themes.map((t) => THEMES[t].short).join(', ')}
-                  </p>
-                  <p className="mt-2 break-all text-xs text-blue-700">
-                    <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                      {d.sourceUrl}
-                    </a>
-                  </p>
-                </div>
-              ))}
+              {items.map((d) => {
+                const doneActions = d.actions.filter((a) => completedSet.has(a.id)).length;
+                const firmNote = ws.notes[d.id]?.trim();
+                return (
+                  <div
+                    key={d.id}
+                    className="break-inside-avoid border-l-4 pl-4"
+                    style={{
+                      borderColor: d.impact === 'high' ? '#e11d48' : d.impact === 'medium' ? '#f59e0b' : '#94a3b8',
+                    }}
+                  >
+                    <h4 className="text-base font-bold text-slate-900">
+                      <Flag market={d.market} size="md" className="mr-1.5" />
+                      {d.title}
+                    </h4>
+                    <p className="mt-0.5 text-xs text-slate-600">
+                      {d.regulator} · {STATUSES[d.status].label} · {IMPACTS[d.impact].label} ·{' '}
+                      {APPLICABILITY[d.applicability].label} · Updated {formatDate(d.lastUpdated)}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                      <span className="font-semibold text-slate-900">Latest: </span>
+                      {d.latestUpdate}
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                      <span className="font-semibold text-slate-900">What it means for us: </span>
+                      {d.buySideImpact}
+                    </p>
+                    {includeNotes && doneActions > 0 && (
+                      <p className="mt-1.5 text-xs font-semibold text-emerald-800 tabular">
+                        Action readiness: {doneActions} of {d.actions.length} recommended actions completed
+                      </p>
+                    )}
+                    {includeNotes && firmNote && (
+                      <p className="mt-1.5 rounded-lg bg-amber-50/80 px-3 py-2 text-xs leading-relaxed text-slate-800 ring-1 ring-inset ring-amber-200/80">
+                        <span className="font-bold text-amber-900">Firm assessment note: </span>
+                        {firmNote}
+                      </p>
+                    )}
+                    <p className="mt-1.5 text-xs text-slate-600">
+                      Themes: {d.themes.map((t) => THEMES[t].short).join(', ')}
+                    </p>
+                    <p className="mt-2 break-all text-xs text-blue-700">
+                      <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                        {d.sourceUrl}
+                      </a>
+                    </p>
+                  </div>
+                );
+              })}
             </section>
 
             <footer className="mt-10 border-t border-slate-200 pt-4 text-xs text-slate-600">

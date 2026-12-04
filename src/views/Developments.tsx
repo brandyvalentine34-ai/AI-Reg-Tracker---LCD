@@ -1,6 +1,18 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCheck, ChevronDown, Download, Globe2, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
-import type { Development, Filters, SortKey, Theme } from '../types';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  CheckCheck,
+  CheckSquare,
+  ChevronDown,
+  Columns3,
+  Download,
+  Globe2,
+  Landmark,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  X,
+} from 'lucide-react';
+import type { Development, Filters, MarketId, Owner, SortKey, Theme } from '../types';
 import { useWorkspace } from '../state/workspace';
 import { MARKETS, MARKET_ORDER } from '../data/markets';
 import {
@@ -8,6 +20,7 @@ import {
   APPLICABILITY_ORDER,
   IMPACTS,
   IMPACT_ORDER,
+  OWNERS,
   STATUSES,
   STATUS_ORDER,
   THEMES,
@@ -16,14 +29,20 @@ import {
   TYPE_ORDER,
 } from '../lib/taxonomy';
 import { EMPTY_FILTERS, activeFilterCount, matchesFilters } from '../lib/filters';
-import { IS_PREVIEW, developmentsCSV, exportFile } from '../lib/export';
+import { IS_PREVIEW, actionsCSV, developmentsCSV, exportFile, type ActionRegisterEntry } from '../lib/export';
 import { DevelopmentRow } from '../components/DevelopmentRow';
+import { Highlight } from '../components/Highlight';
 import { MarketPostureCard } from '../components/MarketPostureCard';
 import { ModalShell } from '../components/Modal';
 import { Flag } from '../components/Flag';
-import { Button, EmptyState, KbdHint, PageHeader, cx } from '../components/ui';
+import { Button, Card, EmptyState, ImpactBadge, KbdHint, OwnerBadge, PageHeader, cx } from '../components/ui';
+
+const JurisdictionCompare = lazy(() =>
+  import('../components/JurisdictionCompare').then((m) => ({ default: m.JurisdictionCompare })),
+);
 
 type ListKey = 'markets' | 'themes' | 'statuses' | 'impacts' | 'applicability' | 'types';
+export type DevelopmentsMode = 'items' | 'actions' | 'compare';
 
 function FacetGroup<K extends string>({
   title,
@@ -108,14 +127,26 @@ export function Developments({
   setFilters,
   sort,
   setSort,
+  mode,
+  setMode,
+  ownerFilter,
+  setOwnerFilter,
+  actionStatus,
+  setActionStatus,
   onOpen,
 }: {
   all: Development[];
   results: Development[];
   filters: Filters;
-  setFilters: (f: Filters | ((p: Filters) => Filters)) => void;
+  setFilters: (f: Filters | ((p: Filters) => Filters), opts?: { replace?: boolean }) => void;
   sort: SortKey;
   setSort: (s: SortKey) => void;
+  mode: DevelopmentsMode;
+  setMode: (m: DevelopmentsMode) => void;
+  ownerFilter: Owner | 'all';
+  setOwnerFilter: (o: Owner | 'all') => void;
+  actionStatus: 'all' | 'pending' | 'done';
+  setActionStatus: (s: 'all' | 'pending' | 'done') => void;
   onOpen: (id: string) => void;
 }) {
   const ws = useWorkspace();
@@ -173,9 +204,48 @@ export function Developments({
     }));
   };
 
+  // Action Register aggregation across currently filtered developments
+  const allActionEntries = useMemo<ActionRegisterEntry[]>(
+    () =>
+      results.flatMap((d) =>
+        d.actions.map((action) => ({
+          action,
+          development: d,
+          done: ws.isActionDone(action.id),
+        })),
+      ),
+    [results, ws.isActionDone],
+  );
+
+  const completedInResultsCount = useMemo(
+    () => allActionEntries.filter((e) => e.done).length,
+    [allActionEntries],
+  );
+
+  const readinessPct =
+    allActionEntries.length === 0 ? 0 : Math.round((completedInResultsCount / allActionEntries.length) * 100);
+
+  const visibleActionEntries = useMemo(
+    () =>
+      allActionEntries.filter((e) => {
+        if (ownerFilter !== 'all' && e.action.owner !== ownerFilter) return false;
+        if (actionStatus === 'pending' && e.done) return false;
+        if (actionStatus === 'done' && !e.done) return false;
+        return true;
+      }),
+    [allActionEntries, ownerFilter, actionStatus],
+  );
+
+  const ownerCounts = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const e of allActionEntries) map[e.action.owner] = (map[e.action.owner] ?? 0) + 1;
+    return map;
+  }, [allActionEntries]);
+
   const nActive = activeFilterCount(filters);
   const unreadInResults = results.filter(ws.isUnread);
   const singleMarket = filters.markets.length === 1 ? filters.markets[0] : null;
+  const multiMarketComparePrompt = mode === 'items' && filters.markets.length >= 2 && filters.markets.length <= 4;
 
   const chips: { key: string; label: string; clear: () => void }[] = [
     ...filters.markets.map((m) => ({ key: `m:${m}`, label: MARKETS[m].shortName, clear: () => toggle('markets', m) })),
@@ -298,23 +368,48 @@ export function Developments({
     <div className="space-y-5">
       <PageHeader
         title="Developments"
-        description="Every tracked law, rule, guidance, consultation and enforcement action, assessed for buy-side impact."
+        description="Tracked laws, supervisory guidance, consultations and enforcement actions — inspect instruments, stakeholder action plans, or side-by-side jurisdictions."
         actions={
           <>
-            <Button
-              disabled={results.length === 0}
-              onClick={() => {
-                exportFile(`ai-reg-developments-${ws.today}.csv`, developmentsCSV(results), 'text/csv;charset=utf-8');
-                if (IS_PREVIEW) {
-                  setExported(true);
-                  setTimeout(() => setExported(false), 1800);
-                }
-              }}
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              {exported ? 'Copied CSV' : IS_PREVIEW ? 'Copy CSV' : 'Export CSV'}
-            </Button>
-            {unreadInResults.length > 0 && (
+            {mode === 'actions' ? (
+              <Button
+                disabled={visibleActionEntries.length === 0}
+                onClick={() => {
+                  exportFile(
+                    `ai-reg-action-plan-${ws.today}.csv`,
+                    actionsCSV(visibleActionEntries),
+                    'text/csv;charset=utf-8',
+                  );
+                  if (IS_PREVIEW) {
+                    setExported(true);
+                    setTimeout(() => setExported(false), 1800);
+                  }
+                }}
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                {exported ? 'Copied CSV' : IS_PREVIEW ? 'Copy Actions CSV' : 'Export Actions CSV'}
+              </Button>
+            ) : (
+              <Button
+                disabled={results.length === 0}
+                onClick={() => {
+                  exportFile(
+                    `ai-reg-developments-${ws.today}.csv`,
+                    developmentsCSV(results, ws.notes),
+                    'text/csv;charset=utf-8',
+                  );
+                  if (IS_PREVIEW) {
+                    setExported(true);
+                    setTimeout(() => setExported(false), 1800);
+                  }
+                }}
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                {exported ? 'Copied CSV' : IS_PREVIEW ? 'Copy CSV' : 'Export CSV'}
+              </Button>
+            )}
+
+            {mode === 'items' && unreadInResults.length > 0 && (
               <Button
                 onClick={() => {
                   const count = unreadInResults.length;
@@ -364,125 +459,385 @@ export function Developments({
         </div>
       )}
 
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
-          <input
-            ref={searchRef}
-            type="search"
-            value={filters.query}
-            onChange={(e) => setFilters((p) => ({ ...p, query: e.target.value }))}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape' && filters.query) {
-                e.stopPropagation();
-                setFilters((p) => ({ ...p, query: '' }));
-              }
-            }}
-            placeholder="Search e.g. “AI-washing”, “SFC”, “model risk”, “GPAI”…"
-            className="min-h-[42px] w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-10 text-sm text-slate-900 shadow-2xs placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-            aria-label="Search developments"
-          />
-          {!filters.query && (
-            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2">
-              <KbdHint>/</KbdHint>
-            </span>
-          )}
-        </div>
-        <div className="flex gap-2">
-          <label className="sr-only" htmlFor="sort">Sort by</label>
-          <select
-            id="sort"
-            value={sort}
-            onChange={(e) => setSort(e.target.value as SortKey)}
-            className="min-h-[42px] flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 shadow-2xs focus:border-blue-600 focus:outline-none sm:flex-initial"
-          >
-            <option value="latest">Latest update</option>
-            <option value="impact">Impact</option>
-            <option value="next_deadline">Next deadline</option>
-            <option value="market">Market</option>
-          </select>
-          <Button className="min-h-[42px] lg:hidden" onClick={() => setSheetOpen(true)} aria-haspopup="dialog">
-            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-            Filters
-            {nActive > 0 && (
-              <span className="rounded-full bg-[#071d49] px-1.5 py-0.5 text-[10px] font-bold text-white tabular">
-                {nActive}
-              </span>
-            )}
-          </Button>
-        </div>
-      </div>
-
-      {chips.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5" aria-label="Active filters">
-          {chips.map((c) => (
-            <button
-              key={c.key}
-              type="button"
-              onClick={c.clear}
-              aria-label={`Remove filter: ${c.label}`}
-              className="inline-flex min-h-[28px] items-center gap-1.5 rounded-full bg-[#071d49] px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#0b2a66]"
-            >
-              {c.label}
-              <X className="h-3 w-3" aria-hidden="true" />
-            </button>
-          ))}
+      {/* Mode Switcher + Search & Sort Toolbar */}
+      <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
+        <div
+          className="inline-flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-2xs"
+          role="group"
+          aria-label="Developments workspace mode"
+        >
           <button
             type="button"
-            onClick={() => setFilters({ ...EMPTY_FILTERS, query: filters.query })}
-            className="min-h-[28px] rounded-md px-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            aria-pressed={mode === 'items'}
+            onClick={() => setMode('items')}
+            className={cx(
+              'inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+              mode === 'items' ? 'bg-[#071d49] text-white' : 'text-slate-700 hover:bg-slate-100',
+            )}
           >
-            Clear all
+            <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
+            Instruments
+            <span className={cx('tabular', mode === 'items' ? 'text-sky-200' : 'text-slate-500')}>
+              {results.length}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={mode === 'actions'}
+            onClick={() => setMode('actions')}
+            className={cx(
+              'inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+              mode === 'actions' ? 'bg-[#071d49] text-white' : 'text-slate-700 hover:bg-slate-100',
+            )}
+          >
+            <CheckSquare className="h-3.5 w-3.5" aria-hidden="true" />
+            Action Register
+            <span className={cx('tabular', mode === 'actions' ? 'text-sky-200' : 'text-slate-500')}>
+              {allActionEntries.length}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={mode === 'compare'}
+            onClick={() => setMode('compare')}
+            className={cx(
+              'inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+              mode === 'compare' ? 'bg-[#071d49] text-white' : 'text-slate-700 hover:bg-slate-100',
+            )}
+          >
+            <Columns3 className="h-3.5 w-3.5" aria-hidden="true" />
+            Compare Markets
           </button>
         </div>
-      )}
 
-      <div className="flex gap-6">
-        <aside className="hidden w-64 shrink-0 lg:block" aria-label="Filter developments">
-          <div className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[var(--shadow-card)]">
-            {renderFacets()}
-          </div>
-        </aside>
-
-        <div className="min-w-0 flex-1 space-y-4">
-          {singleMarket && <MarketPostureCard marketId={singleMarket} />}
-
-          <p className="text-xs text-slate-600" aria-live="polite">
-            Showing <span className="font-semibold text-slate-900 tabular">{results.length}</span> of{' '}
-            <span className="tabular">{all.length}</span> developments
-          </p>
-
-          {results.length === 0 ? (
-            <EmptyState
-              title="No developments match your filters"
-              body="Try removing one of the active filters above or broadening your search terms."
-              action={<Button variant="primary" onClick={() => setFilters(EMPTY_FILTERS)}>Reset all filters</Button>}
-            />
-          ) : (
-            <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-              {results.map((d) => (
-                <DevelopmentRow
-                  key={d.id}
-                  d={d}
-                  onOpen={onOpen}
-                  onTheme={(t) => setFilters((p) => (p.themes.includes(t) ? p : { ...p, themes: [...p.themes, t] }))}
-                />
-              ))}
+        {mode !== 'compare' && (
+          <div className="flex flex-1 flex-col gap-2 sm:flex-row">
+            <div className="relative flex-1">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+                aria-hidden="true"
+              />
+              <input
+                ref={searchRef}
+                type="search"
+                value={filters.query}
+                onChange={(e) => setFilters((p) => ({ ...p, query: e.target.value }), { replace: true })}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape' && filters.query) {
+                    e.stopPropagation();
+                    setFilters((p) => ({ ...p, query: '' }), { replace: true });
+                  }
+                }}
+                placeholder="Search e.g. “AI-washing”, “SFC”, “model risk”, “GPAI”…"
+                className="min-h-[42px] w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-10 text-sm text-slate-900 shadow-2xs placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                aria-label="Search developments"
+              />
+              {!filters.query && (
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2">
+                  <KbdHint>/</KbdHint>
+                </span>
+              )}
             </div>
-          )}
-        </div>
+            <div className="flex gap-2">
+              {mode === 'items' && (
+                <>
+                  <label className="sr-only" htmlFor="sort">
+                    Sort by
+                  </label>
+                  <select
+                    id="sort"
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value as SortKey)}
+                    className="min-h-[42px] flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 shadow-2xs focus:border-blue-600 focus:outline-none sm:flex-initial"
+                  >
+                    <option value="latest">Latest update</option>
+                    <option value="impact">Impact</option>
+                    <option value="next_deadline">Next deadline</option>
+                    <option value="market">Market</option>
+                  </select>
+                </>
+              )}
+              <Button className="min-h-[42px] lg:hidden" onClick={() => setSheetOpen(true)} aria-haspopup="dialog">
+                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                Filters
+                {nActive > 0 && (
+                  <span className="rounded-full bg-[#071d49] px-1.5 py-0.5 text-[10px] font-bold text-white tabular">
+                    {nActive}
+                  </span>
+                )}
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
 
+      {mode === 'compare' ? (
+        <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-white shadow-2xs" role="status" aria-label="Loading comparison" />}>
+        <JurisdictionCompare
+          all={all}
+          selectedMarkets={filters.markets}
+          onChangeMarkets={(markets: MarketId[]) => setFilters((p) => ({ ...p, markets }))}
+          today={ws.today}
+          onOpenDevelopment={onOpen}
+          onDrillMarket={(m: MarketId) => {
+            setFilters((p) => ({ ...p, markets: [m] }));
+            setMode('items');
+          }}
+        />
+        </Suspense>
+      ) : (
+        <>
+          {chips.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5" aria-label="Active filters">
+              {chips.map((c) => (
+                <button
+                  key={c.key}
+                  type="button"
+                  onClick={c.clear}
+                  aria-label={`Remove filter: ${c.label}`}
+                  className="inline-flex min-h-[28px] items-center gap-1.5 rounded-full bg-[#071d49] px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#0b2a66]"
+                >
+                  {c.label}
+                  <X className="h-3 w-3" aria-hidden="true" />
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setFilters({ ...EMPTY_FILTERS, query: filters.query })}
+                className="min-h-[28px] rounded-md px-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              >
+                Clear all
+              </button>
+            </div>
+          )}
+
+          <div className="flex gap-6">
+            <aside className="hidden w-64 shrink-0 lg:block" aria-label="Filter developments">
+              <div className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[var(--shadow-card)]">
+                {renderFacets()}
+              </div>
+            </aside>
+
+            <div className="min-w-0 flex-1 space-y-4">
+              {mode === 'items' ? (
+                <>
+                  {singleMarket && <MarketPostureCard marketId={singleMarket} />}
+
+                  {multiMarketComparePrompt && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200/80 bg-blue-50/70 px-4 py-2.5 text-xs text-slate-800">
+                      <span>
+                        <strong className="font-semibold">{filters.markets.length} jurisdictions selected</strong> —
+                        compare regulatory models, supervisors, and binding obligations side-by-side.
+                      </span>
+                      <Button variant="primary" className="min-h-[30px] px-3 py-1" onClick={() => setMode('compare')}>
+                        <Columns3 className="h-3.5 w-3.5" aria-hidden="true" />
+                        Compare selected markets
+                      </Button>
+                    </div>
+                  )}
+
+                  <p className="text-xs text-slate-600" aria-live="polite">
+                    Showing <span className="font-semibold text-slate-900 tabular">{results.length}</span> of{' '}
+                    <span className="tabular">{all.length}</span> developments
+                  </p>
+
+                  {results.length === 0 ? (
+                    <EmptyState
+                      title="No developments match your filters"
+                      body="Try removing one of the active filters above or broadening your search terms."
+                      action={
+                        <Button variant="primary" onClick={() => setFilters(EMPTY_FILTERS)}>
+                          Reset all filters
+                        </Button>
+                      }
+                    />
+                  ) : (
+                    <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+                      {results.map((d) => (
+                        <DevelopmentRow
+                          key={d.id}
+                          d={d}
+                          highlightQuery={filters.query}
+                          onOpen={onOpen}
+                          onTheme={(t) =>
+                            setFilters((p) => (p.themes.includes(t) ? p : { ...p, themes: [...p.themes, t] }))
+                          }
+                        />
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                /* Stakeholder Action Register Mode */
+                <div className="space-y-4">
+                  <Card className="p-4 sm:p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <h2 className="text-sm font-bold text-slate-900">Stakeholder Action Readiness</h2>
+                        <p className="mt-0.5 text-xs text-slate-600">
+                          Recommended compliance, risk, legal, and technology actions across{' '}
+                          <span className="font-semibold text-slate-900 tabular">{results.length}</span> filtered
+                          development{results.length === 1 ? '' : 's'}
+                        </p>
+                      </div>
+                      <div className="text-right tabular">
+                        <span className="text-lg font-extrabold text-slate-900">{readinessPct}%</span>
+                        <span className="ml-1.5 text-xs font-medium text-slate-600">
+                          ({completedInResultsCount} / {allActionEntries.length} completed)
+                        </span>
+                      </div>
+                    </div>
+
+                    <div
+                      role="progressbar"
+                      aria-label="Action completion progress"
+                      aria-valuenow={readinessPct}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100"
+                    >
+                      <div
+                        className="h-full rounded-full bg-emerald-600 transition-all"
+                        style={{ width: `${readinessPct}%` }}
+                      />
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+                      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter actions by stakeholder owner">
+                        <button
+                          type="button"
+                          aria-pressed={ownerFilter === 'all'}
+                          onClick={() => setOwnerFilter('all')}
+                          className={cx(
+                            'min-h-[28px] rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors',
+                            ownerFilter === 'all'
+                              ? 'bg-[#071d49] text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200',
+                          )}
+                        >
+                          All owners ({allActionEntries.length})
+                        </button>
+                        {OWNERS.filter((o) => (ownerCounts[o] ?? 0) > 0).map((owner) => {
+                          const on = ownerFilter === owner;
+                          return (
+                            <button
+                              key={owner}
+                              type="button"
+                              aria-pressed={on}
+                              onClick={() => setOwnerFilter(on ? 'all' : owner)}
+                              className={cx(
+                                'min-h-[28px] rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors tabular',
+                                on ? 'bg-[#071d49] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200',
+                              )}
+                            >
+                              {owner} ({ownerCounts[owner]})
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div
+                        className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs"
+                        role="group"
+                        aria-label="Filter actions by completion status"
+                      >
+                        {(
+                          [
+                            ['all', 'All'],
+                            ['pending', 'Pending'],
+                            ['done', 'Completed'],
+                          ] as const
+                        ).map(([val, label]) => (
+                          <button
+                            key={val}
+                            type="button"
+                            aria-pressed={actionStatus === val}
+                            onClick={() => setActionStatus(val)}
+                            className={cx(
+                              'min-h-[26px] rounded-md px-2.5 py-0.5 font-semibold transition-colors',
+                              actionStatus === val ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900',
+                            )}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </Card>
+
+                  <p className="text-xs text-slate-600" aria-live="polite">
+                    Showing <span className="font-semibold text-slate-900 tabular">{visibleActionEntries.length}</span>{' '}
+                    of <span className="tabular">{allActionEntries.length}</span> recommended actions
+                  </p>
+
+                  {visibleActionEntries.length === 0 ? (
+                    <EmptyState
+                      title="No matching recommended actions"
+                      body="Adjust the owner filter, status toggle, or facet filters on the left."
+                      action={
+                        <Button
+                          variant="primary"
+                          onClick={() => {
+                            setOwnerFilter('all');
+                            setActionStatus('all');
+                          }}
+                        >
+                          Reset action filters
+                        </Button>
+                      }
+                    />
+                  ) : (
+                    <Card>
+                      <ul className="divide-y divide-slate-100">
+                        {visibleActionEntries.map(({ action, development: d, done }) => (
+                          <li key={action.id} className={cx('p-4 transition-colors', done ? 'bg-emerald-50/30' : 'hover:bg-slate-50/60')}>
+                            <div className="flex items-start gap-3">
+                              <input
+                                type="checkbox"
+                                checked={done}
+                                onChange={() => ws.toggleAction(action.id)}
+                                aria-label={`Mark complete: ${action.text}`}
+                                className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded accent-[#071d49]"
+                              />
+                              <div className="min-w-0 flex-1 space-y-1.5">
+                                <p className={cx('text-sm leading-relaxed', done ? 'line-through text-slate-500' : 'text-slate-900')}>
+                                  <Highlight text={action.text} query={filters.query} />
+                                </p>
+                                <div className="flex flex-wrap items-center gap-2 text-xs">
+                                  <OwnerBadge owner={action.owner} />
+                                  <ImpactBadge impact={d.impact} />
+                                  <button
+                                    type="button"
+                                    onClick={() => onOpen(d.id)}
+                                    className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-slate-700 hover:text-blue-700 hover:underline"
+                                  >
+                                    <Flag market={d.market} size="xs" />
+                                    <span className="truncate">{d.title}</span>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </Card>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </>
+      )}
+
       {/* Responsive Mobile/Tablet Modal Filter Sheet (< lg) — rendered only when open */}
-      <ModalShell
-        open={sheetOpen}
-        onClose={() => setSheetOpen(false)}
-        labelledBy="mobile-filter-title"
-        align="bottom"
-      >
+      <ModalShell open={sheetOpen} onClose={() => setSheetOpen(false)} labelledBy="mobile-filter-title" align="bottom">
         <header className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
           <div className="flex items-center gap-2">
-            <h2 id="mobile-filter-title" className="text-base font-bold text-slate-900">Filters</h2>
+            <h2 id="mobile-filter-title" className="text-base font-bold text-slate-900">
+              Filters
+            </h2>
             {nActive > 0 && (
               <span className="rounded-full bg-[#071d49] px-2 py-0.5 text-xs font-bold text-white tabular">
                 {nActive}
@@ -514,7 +869,9 @@ export function Developments({
 
         <footer className="border-t border-slate-200 bg-slate-50/70 px-5 py-3.5">
           <Button variant="primary" className="min-h-[42px] w-full text-sm" onClick={() => setSheetOpen(false)}>
-            Show {results.length} development{results.length === 1 ? '' : 's'}
+            {mode === 'actions'
+              ? `Show ${visibleActionEntries.length} action${visibleActionEntries.length === 1 ? '' : 's'}`
+              : `Show ${results.length} development${results.length === 1 ? '' : 's'}`}
           </Button>
         </footer>
       </ModalShell>

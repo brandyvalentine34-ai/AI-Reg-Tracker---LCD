@@ -38,7 +38,7 @@ export function ModalShell({
   labelledBy: string;
   describedBy?: string;
   initialFocusRef?: RefObject<HTMLElement | null>;
-  align?: 'center' | 'right' | 'bottom';
+  align?: 'center' | 'right' | 'bottom' | 'top';
   panelClassName?: string;
   children: ReactNode;
 }) {
@@ -107,6 +107,7 @@ export function ModalShell({
         align === 'right' && 'justify-end',
         align === 'center' && 'items-end justify-center sm:items-center sm:p-4',
         align === 'bottom' && 'items-end justify-center sm:items-center sm:p-4',
+        align === 'top' && 'items-start justify-center p-3 pt-10 sm:p-4 sm:pt-[11vh]',
       )}
       role="dialog"
       aria-modal="true"
@@ -126,6 +127,7 @@ export function ModalShell({
           align === 'right' && 'flex h-full w-full max-w-2xl flex-col animate-drawer-in',
           align === 'center' && 'w-full max-w-lg rounded-t-2xl sm:rounded-2xl animate-sheet-in',
           align === 'bottom' && 'flex max-h-[88vh] w-full max-w-lg flex-col rounded-t-2xl sm:rounded-2xl animate-sheet-in',
+          align === 'top' && 'flex max-h-[80vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl animate-sheet-in',
           panelClassName,
         )}
       >

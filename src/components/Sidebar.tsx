@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, FileText, Landmark, LayoutDashboard, Newspaper, Settings2 } from 'lucide-react';
+import { BriefcaseBusiness, FileText, Landmark, LayoutDashboard, Newspaper, Search, Settings2 } from 'lucide-react';
 import type { ViewId } from '../types';
 import { cx } from './ui';
 import { BrandCompact, BrandHeader, ContentUpdated } from './Brand';
@@ -23,17 +23,35 @@ export function Sidebar({
   unreadCount,
   footprintLabel,
   onEditFootprint,
+  onOpenCommandPalette,
 }: {
   view: ViewId;
   onNavigate: (v: ViewId) => void;
   unreadCount: number;
   footprintLabel: string;
   onEditFootprint: () => void;
+  onOpenCommandPalette: () => void;
 }) {
   return (
     <aside className="no-print sticky top-0 hidden h-screen w-72 shrink-0 flex-col overflow-y-auto bg-[#071d49] px-4 py-5 lg:flex">
       <BrandHeader />
-      <nav className="mt-6 shrink-0 space-y-1" aria-label="Primary">
+
+      <button
+        type="button"
+        onClick={onOpenCommandPalette}
+        aria-keyshortcuts="Meta+K Control+K"
+        className="mt-4 flex min-h-[38px] w-full items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/8 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-white/14 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-300"
+      >
+        <span className="inline-flex items-center gap-2 truncate">
+          <Search className="h-3.5 w-3.5 shrink-0 text-sky-300" aria-hidden="true" />
+          <span>Quick jump & actions…</span>
+        </span>
+        <kbd className="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-sky-100">
+          ⌘K
+        </kbd>
+      </button>
+
+      <nav className="mt-4 shrink-0 space-y-1" aria-label="Primary">
         {NAV.map(({ id, label, icon: Icon }) => {
           const active = view === id;
           const badge = id === 'developments' ? unreadCount : 0;
@@ -87,26 +105,38 @@ export function MobileNav({
   unreadCount,
   footprintLabel,
   onEditFootprint,
+  onOpenCommandPalette,
 }: {
   view: ViewId;
   onNavigate: (v: ViewId) => void;
   unreadCount: number;
   footprintLabel: string;
   onEditFootprint: () => void;
+  onOpenCommandPalette: () => void;
 }) {
   return (
     <header className="no-print sticky top-0 z-40 border-b border-white/10 bg-gradient-to-r from-[#0a2559] to-[#071d49] shadow-sm lg:hidden">
-      <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
+      <div className="flex items-center justify-between gap-1.5 px-3 py-2.5">
         <BrandCompact />
-        <button
-          type="button"
-          onClick={onEditFootprint}
-          aria-label={`Edit market footprint (currently ${footprintLabel})`}
-          className="inline-flex min-h-[38px] max-w-[44%] shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/8 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/14 focus-visible:outline-2 focus-visible:outline-sky-300"
-        >
-          <Settings2 className="h-3.5 w-3.5 shrink-0 text-sky-300" aria-hidden="true" />
-          <span className="truncate">{footprintLabel}</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onOpenCommandPalette}
+            aria-label="Search regulations and actions"
+            className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-white/15 bg-white/8 text-white transition-colors hover:bg-white/14 focus-visible:outline-2 focus-visible:outline-sky-300"
+          >
+            <Search className="h-4 w-4 text-sky-200" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={onEditFootprint}
+            aria-label={`Edit market footprint (currently ${footprintLabel})`}
+            className="inline-flex min-h-[38px] max-w-[128px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/8 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/14 focus-visible:outline-2 focus-visible:outline-sky-300 sm:max-w-[180px]"
+          >
+            <Settings2 className="h-3.5 w-3.5 shrink-0 text-sky-300" aria-hidden="true" />
+            <span className="truncate">{footprintLabel}</span>
+          </button>
+        </div>
       </div>
       <nav className="grid grid-cols-5 gap-1 px-2 pb-2" aria-label="Primary">
         {NAV.map(({ id, mobileLabel, xsLabel, icon: Icon }) => {

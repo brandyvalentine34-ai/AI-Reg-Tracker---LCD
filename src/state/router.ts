@@ -21,7 +21,7 @@ export function buildHash(view: ViewId, params?: Record<string, string | undefin
   return `#/${view}${qs ? `?${qs}` : ''}`;
 }
 
-/** Minimal hash router so views and open items are linkable and work with back/forward. */
+/** Minimal hash router so views, filters, and open items are linkable and work with back/forward. */
 export function useHashRoute() {
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
 
@@ -31,10 +31,19 @@ export function useHashRoute() {
     return () => window.removeEventListener('hashchange', onChange);
   }, []);
 
-  const navigate = useCallback((view: ViewId, params?: Record<string, string | undefined>) => {
-    const next = buildHash(view, params);
-    if (next !== window.location.hash) window.location.hash = next;
-  }, []);
+  const navigate = useCallback(
+    (view: ViewId, params?: Record<string, string | undefined>, opts?: { replace?: boolean }) => {
+      const next = buildHash(view, params);
+      if (next === window.location.hash) return;
+      if (opts?.replace && typeof window.history?.replaceState === 'function') {
+        window.history.replaceState(null, '', next);
+        setRoute(parseHash(next));
+      } else {
+        window.location.hash = next;
+      }
+    },
+    [],
+  );
 
   return { route, navigate };
 }

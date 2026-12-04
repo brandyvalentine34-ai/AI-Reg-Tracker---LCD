@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   BellDot,
+  CalendarPlus,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -16,6 +17,8 @@ import { MARKETS } from '../data/markets';
 import { useWorkspace } from '../state/workspace';
 import { APPLICABILITY, CONFIDENCE, TYPES } from '../lib/taxonomy';
 import { daysBetween, formatDate, relativeDays } from '../lib/dates';
+import { milestonesToICS } from '../lib/calendar';
+import { IS_PREVIEW, exportFile } from '../lib/export';
 import { ModalShell } from './Modal';
 import { ImpactBadge, OwnerBadge, Pill, StatusBadge, ThemeChip, WatchButton, cx } from './ui';
 import { Flag } from './Flag';
@@ -65,11 +68,13 @@ export function DevelopmentDrawer({
   const bodyRef = useRef<HTMLDivElement>(null);
   const lastAutoReadId = useRef<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [icsExported, setIcsExported] = useState(false);
   const [ownerFilter, setOwnerFilter] = useState<Owner | 'all'>('all');
   const { markRead } = ws;
 
   useEffect(() => {
     setCopied(false);
+    setIcsExported(false);
     setOwnerFilter('all');
     if (!d) {
       lastAutoReadId.current = null;
@@ -108,6 +113,7 @@ export function DevelopmentDrawer({
       : d.actions.filter((a) => a.owner === ownerFilter)
     : [];
   const doneCount = d ? d.actions.filter((a) => ws.isActionDone(a.id)).length : 0;
+  const noteValue = d ? ws.getNote(d.id) : '';
 
   return (
     <ModalShell
@@ -220,9 +226,7 @@ export function DevelopmentDrawer({
               <Pill className={APPLICABILITY[d.applicability].badge} title={APPLICABILITY[d.applicability].description}>
                 {APPLICABILITY[d.applicability].label}
               </Pill>
-              {unread && (
-                <Pill className="bg-blue-50 text-blue-700 ring-blue-200">Marked unread</Pill>
-              )}
+              {unread && <Pill className="bg-blue-50 text-blue-700 ring-blue-200">Marked unread</Pill>}
             </div>
           </header>
 
@@ -347,7 +351,47 @@ export function DevelopmentDrawer({
               </ul>
             </Section>
 
-            <Section title="Timeline">
+            <Section
+              title="Firm assessment note"
+              badge={
+                <span className="text-[11px] font-medium text-slate-500">
+                  {noteValue.trim() ? 'Saved in browser · Optional in Briefing pack' : 'Stored locally in your browser'}
+                </span>
+              }
+            >
+              <textarea
+                rows={2}
+                value={noteValue}
+                onChange={(e) => ws.setNote(d.id, e.target.value)}
+                placeholder="Record internal posture, committee sign-off, or applicability notes for your firm…"
+                aria-label="Firm assessment note"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-2xs placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+              />
+            </Section>
+
+            <Section
+              title="Timeline"
+              badge={
+                d.milestones.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const ics = milestonesToICS(
+                        d.milestones.map((m) => ({ ...m, development: d })),
+                        { calendarName: d.title, generatedDate: ws.today },
+                      );
+                      exportFile(`${d.id}-deadlines.ics`, ics, 'text/calendar;charset=utf-8');
+                      setIcsExported(true);
+                      setTimeout(() => setIcsExported(false), 1800);
+                    }}
+                    className="inline-flex min-h-[26px] items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold text-blue-700 hover:bg-blue-50"
+                  >
+                    <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                    {icsExported ? (IS_PREVIEW ? 'Copied .ics' : 'Downloaded .ics') : 'Add to calendar (.ics)'}
+                  </button>
+                )
+              }
+            >
               <ol className="relative ml-1.5 space-y-3.5 border-l-2 border-slate-200 pl-4">
                 {d.milestones.map((m, i) => {
                   const days = daysBetween(ws.today, m.date);

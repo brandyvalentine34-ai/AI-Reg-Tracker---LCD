@@ -30,6 +30,10 @@ interface Workspace {
   isActionDone: (actionId: string) => boolean;
   toggleAction: (actionId: string) => void;
 
+  notes: Record<string, string>;
+  getNote: (developmentId: string) => string;
+  setNote: (developmentId: string, text: string) => void;
+
   resetWorkspace: () => void;
 }
 
@@ -46,6 +50,8 @@ export function WorkspaceProvider({ children, today = todayISO() }: { children: 
   const [readMap, setReadMap, resetRead] = usePersistentState<Record<string, string>>('read', EMPTY_MAP);
   // Tracks completed action item IDs (e.g. "eu-ai-act-a1").
   const [storedActions, setStoredActions, resetActions] = usePersistentState<string[]>('actions', EMPTY_LIST);
+  // Maps development id -> firm-specific compliance assessment note.
+  const [storedNotes, setStoredNotes, resetNotes] = usePersistentState<Record<string, string>>('notes', EMPTY_MAP);
 
   // Saved state can reference markets, developments, or action IDs removed from the dataset.
   const footprint = useMemo(() => {
@@ -60,6 +66,13 @@ export function WorkspaceProvider({ children, today = todayISO() }: { children: 
 
   const watchlist = useMemo(() => storedWatchlist.filter((id) => id in DEVELOPMENTS_BY_ID), [storedWatchlist]);
   const completedActions = useMemo(() => storedActions.filter((id) => VALID_ACTION_IDS.has(id)), [storedActions]);
+  const notes = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(storedNotes).filter(([id, val]) => id in DEVELOPMENTS_BY_ID && typeof val === 'string' && val.trim().length > 0),
+      ),
+    [storedNotes],
+  );
 
   const toggleWatch = useCallback(
     (id: string) => setWatchlist((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id])),
@@ -106,6 +119,22 @@ export function WorkspaceProvider({ children, today = todayISO() }: { children: 
     [setStoredActions],
   );
 
+  const getNote = useCallback((id: string) => storedNotes[id] ?? '', [storedNotes]);
+
+  const setNote = useCallback(
+    (id: string, text: string) =>
+      setStoredNotes((prev) => {
+        if (!text.trim()) {
+          if (!(id in prev)) return prev;
+          const next = { ...prev };
+          delete next[id];
+          return next;
+        }
+        return { ...prev, [id]: text };
+      }),
+    [setStoredNotes],
+  );
+
   const value = useMemo<Workspace>(
     () => ({
       today,
@@ -123,11 +152,15 @@ export function WorkspaceProvider({ children, today = todayISO() }: { children: 
       completedActions,
       isActionDone: (actionId) => completedActions.includes(actionId),
       toggleAction,
+      notes,
+      getNote,
+      setNote,
       resetWorkspace: () => {
         resetFootprint();
         resetWatchlist();
         resetRead();
         resetActions();
+        resetNotes();
       },
     }),
     [
@@ -143,10 +176,14 @@ export function WorkspaceProvider({ children, today = todayISO() }: { children: 
       markAllRead,
       completedActions,
       toggleAction,
+      notes,
+      getNote,
+      setNote,
       resetFootprint,
       resetWatchlist,
       resetRead,
       resetActions,
+      resetNotes,
     ],
   );
 
