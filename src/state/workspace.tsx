@@ -2,13 +2,17 @@ import { createContext, useCallback, useContext, useMemo, type ReactNode } from 
 import type { Development, MarketId } from '../types';
 import { usePersistentState } from '../lib/storage';
 import { MARKETS, MARKET_ORDER } from '../data/markets';
-import { DEVELOPMENTS_BY_ID } from '../data';
+import { DEVELOPMENTS, DEVELOPMENTS_BY_ID } from '../data';
 import { todayISO } from '../lib/dates';
+
+const VALID_ACTION_IDS = new Set(DEVELOPMENTS.flatMap((d) => d.actions.map((a) => a.id)));
 
 interface Workspace {
   today: string;
   /** Markets the firm operates or distributes in. Global items are always in scope. */
   footprint: MarketId[];
+  /** True when the user has scoped their footprint to fewer than all 9 national/regional markets. */
+  isCustomFootprint: boolean;
   setFootprint: (m: MarketId[]) => void;
   inFootprint: (d: Development) => boolean;
 
@@ -18,7 +22,13 @@ interface Workspace {
 
   isUnread: (d: Development) => boolean;
   markRead: (d: Development) => void;
-  markAllRead: (list: Development[]) => void;
+  markUnread: (id: string) => void;
+  /** Marks every development in `list` as read and returns a restore callback for Undo. */
+  markAllRead: (list: Development[]) => () => void;
+
+  completedActions: string[];
+  isActionDone: (actionId: string) => boolean;
+  toggleAction: (actionId: string) => void;
 
   resetWorkspace: () => void;
 }
@@ -27,20 +37,29 @@ const WorkspaceContext = createContext<Workspace | null>(null);
 
 const DEFAULT_FOOTPRINT: MarketId[] = MARKET_ORDER;
 const EMPTY_LIST: string[] = [];
-const EMPTY_MAP = {};
+const EMPTY_MAP: Record<string, string> = {};
 
 export function WorkspaceProvider({ children, today = todayISO() }: { children: ReactNode; today?: string }) {
   const [storedFootprint, setFootprint, resetFootprint] = usePersistentState<MarketId[]>('footprint', DEFAULT_FOOTPRINT);
   const [storedWatchlist, setWatchlist, resetWatchlist] = usePersistentState<string[]>('watchlist', EMPTY_LIST);
+  // Maps development id -> the lastUpdated value the user has seen.
+  const [readMap, setReadMap, resetRead] = usePersistentState<Record<string, string>>('read', EMPTY_MAP);
+  // Tracks completed action item IDs (e.g. "eu-ai-act-a1").
+  const [storedActions, setStoredActions, resetActions] = usePersistentState<string[]>('actions', EMPTY_LIST);
 
-  // Saved state can reference markets or developments that have since been removed from the dataset.
+  // Saved state can reference markets, developments, or action IDs removed from the dataset.
   const footprint = useMemo(() => {
     const valid = storedFootprint.filter((m) => m in MARKETS);
     return valid.some((m) => m !== 'global') ? valid : DEFAULT_FOOTPRINT;
   }, [storedFootprint]);
+
+  const isCustomFootprint = useMemo(
+    () => footprint.filter((m) => m !== 'global').length < MARKET_ORDER.length - 1,
+    [footprint],
+  );
+
   const watchlist = useMemo(() => storedWatchlist.filter((id) => id in DEVELOPMENTS_BY_ID), [storedWatchlist]);
-  // Maps development id -> the lastUpdated value the user has seen.
-  const [readMap, setReadMap, resetRead] = usePersistentState<Record<string, string>>('read', EMPTY_MAP);
+  const completedActions = useMemo(() => storedActions.filter((id) => VALID_ACTION_IDS.has(id)), [storedActions]);
 
   const toggleWatch = useCallback(
     (id: string) => setWatchlist((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id])),
@@ -54,16 +73,44 @@ export function WorkspaceProvider({ children, today = todayISO() }: { children: 
     [setReadMap],
   );
 
-  const markAllRead = useCallback(
-    (list: Development[]) =>
-      setReadMap((m) => ({ ...m, ...Object.fromEntries(list.map((d) => [d.id, d.lastUpdated])) })),
+  const markUnread = useCallback(
+    (id: string) =>
+      setReadMap((m) => {
+        if (!(id in m)) return m;
+        const next = { ...m };
+        delete next[id];
+        return next;
+      }),
     [setReadMap],
+  );
+
+  const markAllRead = useCallback(
+    (list: Development[]) => {
+      let snapshot: Record<string, string> | null = null;
+      setReadMap((m) => {
+        snapshot = m;
+        return { ...m, ...Object.fromEntries(list.map((d) => [d.id, d.lastUpdated])) };
+      });
+      return () => {
+        if (snapshot !== null) setReadMap(snapshot);
+      };
+    },
+    [setReadMap],
+  );
+
+  const toggleAction = useCallback(
+    (actionId: string) =>
+      setStoredActions((prev) =>
+        prev.includes(actionId) ? prev.filter((id) => id !== actionId) : [...prev, actionId],
+      ),
+    [setStoredActions],
   );
 
   const value = useMemo<Workspace>(
     () => ({
       today,
       footprint,
+      isCustomFootprint,
       setFootprint,
       inFootprint: (d) => d.market === 'global' || footprint.includes(d.market),
       watchlist,
@@ -71,16 +118,35 @@ export function WorkspaceProvider({ children, today = todayISO() }: { children: 
       toggleWatch,
       isUnread,
       markRead,
+      markUnread,
       markAllRead,
+      completedActions,
+      isActionDone: (actionId) => completedActions.includes(actionId),
+      toggleAction,
       resetWorkspace: () => {
         resetFootprint();
         resetWatchlist();
         resetRead();
+        resetActions();
       },
     }),
     [
-      today, footprint, setFootprint, watchlist, toggleWatch, isUnread, markRead, markAllRead,
-      resetFootprint, resetWatchlist, resetRead,
+      today,
+      footprint,
+      isCustomFootprint,
+      setFootprint,
+      watchlist,
+      toggleWatch,
+      isUnread,
+      markRead,
+      markUnread,
+      markAllRead,
+      completedActions,
+      toggleAction,
+      resetFootprint,
+      resetWatchlist,
+      resetRead,
+      resetActions,
     ],
   );
 

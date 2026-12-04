@@ -153,4 +153,12 @@ export interface Filters {
 
 export type SortKey = 'latest' | 'impact' | 'next_deadline' | 'market';
 
-export type ViewId = 'overview' | 'developments' | 'news' | 'briefing';
+export type UseCaseId =
+  | 'research_alpha'
+  | 'algo_trading'
+  | 'marketing_distribution'
+  | 'genai_copilots'
+  | 'vendor_cloud_gpai'
+  | 'hr_kyc_ops';
+
+export type ViewId = 'overview' | 'developments' | 'use-cases' | 'news' | 'briefing';

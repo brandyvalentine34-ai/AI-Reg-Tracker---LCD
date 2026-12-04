@@ -95,10 +95,10 @@ export function BrandHeader() {
       <HeaderArt className="pointer-events-none absolute -right-10 -top-4 h-40 w-56" />
       <div className="relative">
         <Emblem className="h-11 w-11 drop-shadow-[0_4px_12px_rgba(56,189,248,0.35)]" />
-        <h1 className="mt-3 text-[15px] font-extrabold leading-snug tracking-tight text-white text-balance">{APP_TITLE}</h1>
-        <p className="mt-1.5 text-[11px] leading-snug text-sky-200/85">{APP_SUBTITLE}</p>
+        <p className="mt-3 text-[15px] font-extrabold leading-snug tracking-tight text-white text-balance">{APP_TITLE}</p>
+        <p className="mt-1.5 text-[11px] leading-snug text-sky-200/90">{APP_SUBTITLE}</p>
         <div className="mt-3 border-t border-white/10 pt-3">
-          <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-sky-300/80">
+          <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-sky-200/90">
             Tracking {MARKET_ORDER.length} markets
           </p>
           <MarketStrip />
@@ -112,10 +112,10 @@ export function BrandHeader() {
 export function BrandCompact({ className }: { className?: string }) {
   return (
     <div className={cx('relative flex min-w-0 items-center gap-2.5', className)}>
-      <Emblem className="h-10 w-10 shrink-0" />
+      <Emblem className="h-9 w-9 shrink-0" />
       <div className="min-w-0">
-        <p className="text-sm font-extrabold leading-tight tracking-tight text-white">{APP_TITLE}</p>
-        <p className="mt-0.5 text-[10px] leading-snug text-sky-200/85">{APP_SUBTITLE}</p>
+        <p className="truncate text-sm font-extrabold leading-tight tracking-tight text-white">AI Regulatory Tracker</p>
+        <p className="truncate text-[11px] leading-tight text-sky-200/90">LCD Compliance · Buy-side intelligence</p>
       </div>
     </div>
   );

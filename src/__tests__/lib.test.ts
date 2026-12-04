@@ -130,8 +130,14 @@ describe('router', () => {
   it('round-trips views and params', () => {
     const r = parseHash(buildHash('developments', { item: 'eu-ai-act' }));
     expect(r.view).toBe('developments');
-    expect(parseHash('#/horizon').view).toBe('overview');
     expect(r.params.get('item')).toBe('eu-ai-act');
+
+    const uc = parseHash(buildHash('use-cases', { workflow: 'marketing_distribution', item: 'us-sec-ai-washing-enforcement' }));
+    expect(uc.view).toBe('use-cases');
+    expect(uc.params.get('workflow')).toBe('marketing_distribution');
+    expect(uc.params.get('item')).toBe('us-sec-ai-washing-enforcement');
+
+    expect(parseHash('#/horizon').view).toBe('overview');
     expect(parseHash('#/nonsense').view).toBe('overview');
   });
 });

@@ -8,9 +8,10 @@ Developed by LCD Compliance for internal information purposes only. Please refer
 
 | View | Purpose |
 | --- | --- |
-| **Overview** | KPIs (tracked, high impact, unread, deadlines ≤ 90 days, recent AI news), latest developments, upcoming deadlines, a market × theme exposure heatmap, and your watchlist. |
-| **Developments** | Faceted library of every tracked law, rule, guidance, consultation and enforcement action. Search, filter by market / theme / impact / status / applicability / instrument, and sort by latest, impact or next deadline. |
-| **Detail panel** | Latest development, summary, *what it means for a buy-side firm*, key requirements, recommended actions, timeline, themes, source link and a verification-confidence note. Each item has a shareable URL (`#/developments?item=eu-ai-act`). |
+| **Overview** | KPIs (tracked, high impact, unread, deadlines ≤ 90 days, recent AI news), latest developments, upcoming deadlines, buy-side AI workflow cards, a market × theme exposure heatmap, and your watchlist. |
+| **Developments** | Faceted library of every tracked law, rule, guidance, consultation and enforcement action. Search (`/`), filter by market / theme / impact / status / applicability / instrument, inspect jurisdiction regulatory posture briefs, export CSV, and sort by latest, impact or next deadline. |
+| **Industry & Use Cases** | Practical buy-side AI workflow guide (*Research & Alpha*, *Algo Trading*, *Marketing & AI-Washing*, *GenAI Copilots*, *Vendor & Cloud AI*, *HR, KYC & Ops*) pairing supervisory red lines and stakeholder controls with applicable tracked rules (`#/use-cases`). |
+| **Detail panel** | Latest development, summary, *what it means for a buy-side firm*, key requirements, interactive recommended-action checklist (filterable by owner), sequential `←`/`→` triage, timeline, themes, source link and verification confidence. Each item has a shareable URL (`#/developments?item=eu-ai-act`). |
 | **AI News** | Headlines in three sections (Legal & litigation, Business, Technology) with date, outlet and a link to the original public reporting, from publicly available, credible news outlets. Filter by section or search. |
 | **Briefing pack** | Generates a committee-ready briefing of developments updated in the last 30 days, 90 days, 6 months or 12 months (key messages, deadlines, developments). Copy as Markdown, download `.md`, or print to PDF. |
 

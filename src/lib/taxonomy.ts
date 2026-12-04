@@ -90,7 +90,7 @@ export const STATUSES: Record<Status, Meta & { dot: string }> = {
   guidance: { label: 'Guidance / expectations', badge: 'bg-teal-50 text-teal-700 ring-teal-200', dot: 'bg-teal-500' },
   consultation: { label: 'Consultation', badge: 'bg-violet-50 text-violet-700 ring-violet-200', dot: 'bg-violet-500' },
   proposed: { label: 'Proposed', badge: 'bg-indigo-50 text-indigo-700 ring-indigo-200', dot: 'bg-indigo-500' },
-  withdrawn: { label: 'Withdrawn', badge: 'bg-slate-100 text-slate-500 ring-slate-200', dot: 'bg-slate-400' },
+  withdrawn: { label: 'Withdrawn', badge: 'bg-slate-100 text-slate-600 ring-slate-300', dot: 'bg-slate-500' },
 };
 
 export const IMPACTS: Record<Impact, Meta & { rank: number; bar: string }> = {
@@ -112,7 +112,7 @@ export const APPLICABILITY: Record<Applicability, Meta> = {
   },
   monitor: {
     label: 'Monitor',
-    badge: 'bg-white text-slate-500 ring-slate-200',
+    badge: 'bg-white text-slate-600 ring-slate-200',
     description: 'Horizon scanning: non-binding or not yet in effect.',
   },
 };
@@ -144,6 +144,17 @@ export const OWNERS: Owner[] = [
   'Operations',
   'Board',
 ];
+
+export const OWNER_BADGE: Record<Owner, string> = {
+  Compliance: 'bg-blue-50 text-blue-800 ring-blue-200',
+  Risk: 'bg-amber-50 text-amber-900 ring-amber-200',
+  Technology: 'bg-violet-50 text-violet-800 ring-violet-200',
+  Legal: 'bg-indigo-50 text-indigo-800 ring-indigo-200',
+  Investment: 'bg-sky-50 text-sky-800 ring-sky-200',
+  Distribution: 'bg-rose-50 text-rose-800 ring-rose-200',
+  Operations: 'bg-teal-50 text-teal-800 ring-teal-200',
+  Board: 'bg-slate-100 text-slate-800 ring-slate-300',
+};
 
 export const THEME_ORDER = Object.keys(THEMES) as Theme[];
 export const STATUS_ORDER = Object.keys(STATUSES) as Status[];

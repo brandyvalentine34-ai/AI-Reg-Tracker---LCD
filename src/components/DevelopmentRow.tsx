@@ -1,4 +1,4 @@
-import { CalendarClock } from 'lucide-react';
+import { CalendarClock, CheckCircle2 } from 'lucide-react';
 import type { Development, Theme } from '../types';
 import { useWorkspace } from '../state/workspace';
 import { nextMilestone } from '../lib/filters';
@@ -19,27 +19,30 @@ export function DevelopmentRow({
   const ws = useWorkspace();
   const next = nextMilestone(d, ws.today);
   const unread = ws.isUnread(d);
+  const doneCount = d.actions.reduce((acc, a) => acc + (ws.isActionDone(a.id) ? 1 : 0), 0);
 
   return (
     <article
       className={cx(
-        'group relative rounded-xl border bg-white transition-shadow hover:shadow-md',
-        unread ? 'border-slate-200' : 'border-slate-200/70',
+        'group relative rounded-xl border bg-white transition-all hover:border-slate-300 hover:shadow-[var(--shadow-card-hover)]',
+        unread ? 'border-slate-200 border-l-[3px] border-l-blue-600' : 'border-slate-200/80',
         dense ? 'p-3.5' : 'p-4',
       )}
     >
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-2.5">
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
             <DevelopmentMeta d={d} />
-            <span className="shrink-0 text-[11px] text-slate-400 tabular">{formatDate(d.lastUpdated)}</span>
+            <time dateTime={d.lastUpdated} className="shrink-0 text-[11px] font-medium text-slate-500 tabular">
+              {formatDate(d.lastUpdated)}
+            </time>
           </div>
           <h3 className="mt-1.5 flex items-start gap-2 text-sm font-bold leading-snug text-slate-900">
-            <span className="mt-1.5"><UnreadDot show={unread} /></span>
+            {unread && <span className="mt-1.5"><UnreadDot show={unread} /></span>}
             <button
               type="button"
               onClick={() => onOpen(d.id)}
-              className="text-left after:absolute after:inset-0 after:content-[''] hover:text-blue-700 focus-visible:outline-none"
+              className="rounded text-left after:absolute after:inset-0 after:content-[''] hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               {d.title}
             </button>
@@ -51,21 +54,32 @@ export function DevelopmentRow({
           <div className="relative z-10 mt-3 flex flex-wrap items-center gap-1.5">
             <ImpactBadge impact={d.impact} />
             <StatusBadge status={d.status} />
-            {!dense && d.themes.slice(0, 3).map((t) => <ThemeChip key={t} theme={t} onClick={onTheme ? () => onTheme(t) : undefined} />)}
+            {!dense && d.themes.slice(0, 3).map((t) => (
+              <ThemeChip key={t} theme={t} onClick={onTheme ? () => onTheme(t) : undefined} />
+            ))}
+            {doneCount > 0 && (
+              <span
+                className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 ring-1 ring-inset ring-emerald-200 tabular"
+                title={`${doneCount} of ${d.actions.length} recommended actions completed`}
+              >
+                <CheckCircle2 className="h-3 w-3 text-emerald-600" aria-hidden="true" />
+                {doneCount}/{d.actions.length}
+              </span>
+            )}
           </div>
 
           {!dense && next && (
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
-              <span className="flex min-w-0 max-w-full items-center gap-1" title={next.label}>
-                <CalendarClock className="h-3.5 w-3.5 shrink-0" />
-                <span className="shrink-0 whitespace-nowrap font-semibold text-slate-700">{formatDate(next.date)}</span>
-                <span className="shrink-0 whitespace-nowrap">({relativeDays(daysBetween(ws.today, next.date))})</span>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-slate-100 pt-2.5 text-xs text-slate-600">
+              <span className="flex min-w-0 max-w-full items-center gap-1.5" title={next.label}>
+                <CalendarClock className="h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
+                <span className="shrink-0 whitespace-nowrap font-semibold text-slate-800 tabular">{formatDate(next.date)}</span>
+                <span className="shrink-0 whitespace-nowrap text-slate-500">({relativeDays(daysBetween(ws.today, next.date))})</span>
                 <span className="hidden min-w-0 truncate sm:inline">– {next.label}</span>
               </span>
             </div>
           )}
         </div>
-        <div className="relative z-10 -mr-1 -mt-1">
+        <div className="relative z-10 -mr-1.5 -mt-1">
           <WatchButton watched={ws.isWatched(d.id)} onToggle={() => ws.toggleWatch(d.id)} />
         </div>
       </div>
