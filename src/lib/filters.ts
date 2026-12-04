@@ -1,6 +1,18 @@
-import type { Development, Filters, Milestone, SortKey } from '../types';
-import { IMPACTS } from './taxonomy';
-import { MARKET_ORDER } from '../data/markets';
+import type {
+  Applicability,
+  Development,
+  Filters,
+  Impact,
+  InstrumentType,
+  MarketId,
+  Milestone,
+  Owner,
+  SortKey,
+  Status,
+  Theme,
+} from '../types';
+import { APPLICABILITY, IMPACTS, OWNERS, STATUSES, THEMES, TYPES } from './taxonomy';
+import { MARKETS, MARKET_ORDER } from '../data/markets';
 
 export const EMPTY_FILTERS: Filters = {
   query: '',
@@ -19,18 +31,25 @@ export interface FilterContext {
   isUnread: (d: Development) => boolean;
 }
 
+const haystackCache = new WeakMap<Development, string>();
+
 function haystack(d: Development): string {
-  return [
-    d.title,
-    d.officialTitle,
-    d.regulator,
-    d.summary,
-    d.buySideImpact,
-    d.latestUpdate,
-    ...d.keyRequirements,
-  ]
-    .join(' ')
-    .toLowerCase();
+  let cached = haystackCache.get(d);
+  if (cached === undefined) {
+    cached = [
+      d.title,
+      d.officialTitle,
+      d.regulator,
+      d.summary,
+      d.buySideImpact,
+      d.latestUpdate,
+      ...d.keyRequirements,
+    ]
+      .join(' ')
+      .toLowerCase();
+    haystackCache.set(d, cached);
+  }
+  return cached;
 }
 
 export function matchesFilters(d: Development, f: Filters, ctx: FilterContext): boolean {
@@ -100,4 +119,82 @@ export function collectMilestones(list: Development[], from?: string, to?: strin
     .flatMap((d) => d.milestones.map((m) => ({ ...m, development: d })))
     .filter((m) => (!from || m.date >= from) && (!to || m.date <= to))
     .sort((a, b) => a.date.localeCompare(b.date) || IMPACTS[b.development.impact].rank - IMPACTS[a.development.impact].rank);
+}
+
+const VALID_SORTS: SortKey[] = ['latest', 'impact', 'next_deadline', 'market'];
+
+function parseEnumList<T extends string>(raw: string | null, valid: Record<string, unknown>): T[] {
+  if (!raw) return [];
+  return Array.from(
+    new Set(
+      raw
+        .split(',')
+        .map((s) => s.trim())
+        .filter((s): s is T => Boolean(s) && s in valid),
+    ),
+  );
+}
+
+export interface DevelopmentsRouteState {
+  filters: Filters;
+  sort: SortKey;
+  mode: 'items' | 'actions' | 'compare';
+  owner: Owner | 'all';
+  actionStatus: 'all' | 'pending' | 'done';
+}
+
+export function serializeDevelopmentsState(
+  state: Partial<DevelopmentsRouteState> & { item?: string },
+): Record<string, string | undefined> {
+  const f = state.filters ?? EMPTY_FILTERS;
+  return {
+    q: f.query.trim() || undefined,
+    markets: f.markets.length ? f.markets.join(',') : undefined,
+    themes: f.themes.length ? f.themes.join(',') : undefined,
+    statuses: f.statuses.length ? f.statuses.join(',') : undefined,
+    impacts: f.impacts.length ? f.impacts.join(',') : undefined,
+    applicability: f.applicability.length ? f.applicability.join(',') : undefined,
+    types: f.types.length ? f.types.join(',') : undefined,
+    watched: f.watchedOnly ? '1' : undefined,
+    unread: f.unreadOnly ? '1' : undefined,
+    sort: state.sort && state.sort !== 'latest' ? state.sort : undefined,
+    mode: state.mode && state.mode !== 'items' ? state.mode : undefined,
+    owner: state.owner && state.owner !== 'all' ? state.owner : undefined,
+    status: state.actionStatus && state.actionStatus !== 'all' ? state.actionStatus : undefined,
+    item: state.item || undefined,
+  };
+}
+
+export function parseDevelopmentsState(params: URLSearchParams): DevelopmentsRouteState {
+  const sortParam = params.get('sort');
+  const sort: SortKey = VALID_SORTS.includes(sortParam as SortKey) ? (sortParam as SortKey) : 'latest';
+
+  const modeParam = params.get('mode');
+  const mode: 'items' | 'actions' | 'compare' =
+    modeParam === 'actions' || modeParam === 'compare' ? modeParam : 'items';
+
+  const ownerParam = params.get('owner');
+  const owner: Owner | 'all' = OWNERS.includes(ownerParam as Owner) ? (ownerParam as Owner) : 'all';
+
+  const statusParam = params.get('status');
+  const actionStatus: 'all' | 'pending' | 'done' =
+    statusParam === 'pending' || statusParam === 'done' ? statusParam : 'all';
+
+  return {
+    filters: {
+      query: params.get('q') ?? '',
+      markets: parseEnumList<MarketId>(params.get('markets'), MARKETS),
+      themes: parseEnumList<Theme>(params.get('themes'), THEMES),
+      statuses: parseEnumList<Status>(params.get('statuses'), STATUSES),
+      impacts: parseEnumList<Impact>(params.get('impacts'), IMPACTS),
+      applicability: parseEnumList<Applicability>(params.get('applicability'), APPLICABILITY),
+      types: parseEnumList<InstrumentType>(params.get('types'), TYPES),
+      watchedOnly: params.get('watched') === '1',
+      unreadOnly: params.get('unread') === '1',
+    },
+    sort,
+    mode,
+    owner,
+    actionStatus,
+  };
 }

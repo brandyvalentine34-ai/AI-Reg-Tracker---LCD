@@ -8,15 +8,16 @@ Developed by LCD Compliance for internal information purposes only. Please refer
 
 | View | Purpose |
 | --- | --- |
-| **Overview** | KPIs (tracked, high impact, unread, deadlines ≤ 90 days, recent AI news), latest developments, upcoming deadlines, a market × theme exposure heatmap, and your watchlist. |
-| **Developments** | Faceted library of every tracked law, rule, guidance, consultation and enforcement action. Search, filter by market / theme / impact / status / applicability / instrument, and sort by latest, impact or next deadline. |
-| **Detail panel** | Latest development, summary, *what it means for a buy-side firm*, key requirements, recommended actions, timeline, themes, source link and a verification-confidence note. Each item has a shareable URL (`#/developments?item=eu-ai-act`). |
-| **AI News** | Headlines in three sections (Legal & litigation, Business, Technology) with date, outlet and a link to the original public reporting, from publicly available, credible news outlets. Filter by section or search. |
-| **Briefing pack** | Generates a committee-ready briefing of developments updated in the last 30 days, 90 days, 6 months or 12 months (key messages, deadlines, developments). Copy as Markdown, download `.md`, or print to PDF. |
+| **Overview** | KPIs (tracked, high impact, unread, deadlines ≤ 90 days, recent AI news), latest developments, upcoming deadlines with `.ics` calendar export, a multi-quarter compliance horizon wave, buy-side AI workflow cards, a market × theme exposure heatmap, and your watchlist. |
+| **Developments** | Faceted library of every tracked law, rule, guidance, consultation and enforcement action with URL-synced shareable filters, search term highlighting (`/`), jurisdiction regulatory posture briefs, a **Stakeholder Action Register** (filterable by functional owner with readiness progress & CSV export), and a **Side-by-Side Jurisdiction Comparator** (2–4 markets). |
+| **Industry & Use Cases** | Practical buy-side AI workflow guide (*Research & Alpha*, *Algo Trading*, *Marketing & AI-Washing*, *GenAI Copilots*, *Vendor & Cloud AI*, *HR, KYC & Ops*) pairing supervisory red lines and stakeholder controls with applicable tracked rules (`#/use-cases`). |
+| **Detail panel** | Latest development, summary, *what it means for a buy-side firm*, key requirements, interactive recommended-action checklist (filterable by owner), locally persisted **Firm assessment notes**, sequential `←`/`→` triage, timeline with `.ics` export, themes, source link and verification confidence (`#/developments?item=eu-ai-act`). |
+| **AI News** | Headlines in three sections (Legal & litigation, Business, Technology) with date, outlet and a link to the original public reporting, from publicly available, credible news outlets. Filter by section, market footprint, or search (`/`). |
+| **Briefing pack** | Generates a committee-ready briefing of developments updated in the last 30 days, 90 days, 6 months or 12 months (key messages, deadlines, developments, optional firm assessment notes & action readiness). Copy as Markdown, download `.md`, export deadlines `.ics`, or print to PDF. |
 
-**My footprint** (sidebar) lets each user pick the markets where the firm is licensed or distributes. The overview and briefing focus on those markets; global standard-setters are always included.
+**Quick jump (`⌘K` / `Ctrl+K`)** searches across all developments, jurisdictions, buy-side workflows, AI news headlines, and workspace actions from anywhere in the app. **My footprint** (sidebar) lets each user pick the markets where the firm is licensed or distributes. The overview and briefing focus on those markets; global standard-setters are always included.
 
-Workspace state (footprint, watchlist, read status) is stored in the browser's `localStorage`.
+Workspace state (footprint, watchlist, read status, completed actions, and firm assessment notes) is stored locally in the browser's `localStorage`.
 
 ## Coverage
 
