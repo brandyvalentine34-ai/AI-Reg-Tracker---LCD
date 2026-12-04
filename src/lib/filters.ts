@@ -19,18 +19,25 @@ export interface FilterContext {
   isUnread: (d: Development) => boolean;
 }
 
+const haystackCache = new WeakMap<Development, string>();
+
 function haystack(d: Development): string {
-  return [
-    d.title,
-    d.officialTitle,
-    d.regulator,
-    d.summary,
-    d.buySideImpact,
-    d.latestUpdate,
-    ...d.keyRequirements,
-  ]
-    .join(' ')
-    .toLowerCase();
+  let cached = haystackCache.get(d);
+  if (cached === undefined) {
+    cached = [
+      d.title,
+      d.officialTitle,
+      d.regulator,
+      d.summary,
+      d.buySideImpact,
+      d.latestUpdate,
+      ...d.keyRequirements,
+    ]
+      .join(' ')
+      .toLowerCase();
+    haystackCache.set(d, cached);
+  }
+  return cached;
 }
 
 export function matchesFilters(d: Development, f: Filters, ctx: FilterContext): boolean {

@@ -93,6 +93,10 @@ export function Overview({
   const recentNews = NEWS.filter((n) => n.date >= newsSince);
 
   const markets = MARKET_ORDER.filter((m) => scoped.some((d) => d.market === m));
+  const isSubsetFootprint = ws.footprint.filter((m) => m !== 'global').length < MARKET_ORDER.length - 1;
+  const footprintFilter: Partial<Filters> = isSubsetFootprint
+    ? { markets: MARKET_ORDER.filter((m) => m === 'global' || ws.footprint.includes(m)) }
+    : {};
   const matrix = useMemo(() => {
     const out: Record<string, number> = {};
     for (const d of scoped) for (const t of d.themes) out[`${d.market}:${t}`] = (out[`${d.market}:${t}`] ?? 0) + 1;
@@ -120,10 +124,10 @@ export function Overview({
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-        <Kpi label="Developments tracked" value={scoped.length} hint={`${markets.length} markets`} icon={Grid3X3} onClick={() => onBrowse({})} />
-        <Kpi label="High impact" value={high.length} hint="for asset managers" icon={Flame} tone="rose" onClick={() => onBrowse({ impacts: ['high'] })} />
-        <Kpi label="Unread updates" value={unread.length} hint="since you last looked" icon={BellDot} tone="blue" onClick={() => onBrowse({ unreadOnly: true })} />
-        <Kpi label="Deadlines ≤ 90 days" value={next90.length} hint={`to ${formatDate(horizonEnd)}`} icon={CalendarClock} tone="amber" onClick={() => onBrowse({}, 'next_deadline')} />
+        <Kpi label="Developments tracked" value={scoped.length} hint={`${markets.length} markets`} icon={Grid3X3} onClick={() => onBrowse(footprintFilter)} />
+        <Kpi label="High impact" value={high.length} hint="for asset managers" icon={Flame} tone="rose" onClick={() => onBrowse({ ...footprintFilter, impacts: ['high'] })} />
+        <Kpi label="Unread updates" value={unread.length} hint="since you last looked" icon={BellDot} tone="blue" onClick={() => onBrowse({ ...footprintFilter, unreadOnly: true })} />
+        <Kpi label="Deadlines ≤ 90 days" value={next90.length} hint={`to ${formatDate(horizonEnd)}`} icon={CalendarClock} tone="amber" onClick={() => onBrowse(footprintFilter, 'next_deadline')} />
         <Kpi label="AI News" value={recentNews.length} hint="headlines in the last 30 days" icon={Newspaper} tone="emerald" onClick={() => onNavigate('news')} />
       </div>
 
@@ -150,7 +154,7 @@ export function Overview({
             title="Upcoming deadlines"
             subtitle="Next milestones, earliest first"
             action={
-              <Button variant="ghost" onClick={() => onBrowse({}, 'next_deadline')}>
+              <Button variant="ghost" onClick={() => onBrowse(footprintFilter, 'next_deadline')}>
                 All deadlines <ArrowRight className="h-3.5 w-3.5" />
               </Button>
             }

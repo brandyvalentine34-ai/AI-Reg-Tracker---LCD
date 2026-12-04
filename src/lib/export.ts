@@ -1,6 +1,6 @@
 import type { Development } from '../types';
 import { MARKETS } from '../data/markets';
-import { APPLICABILITY, IMPACTS, STATUSES, THEMES } from './taxonomy';
+import { APPLICABILITY, IMPACTS, STATUSES, THEMES, TYPES } from './taxonomy';
 import { formatDate } from './dates';
 import type { MilestoneEntry } from './filters';
 
@@ -11,6 +11,42 @@ function csvCell(value: string | number | undefined | null): string {
 
 export function toCSV(rows: (string | number | undefined | null)[][]): string {
   return rows.map((r) => r.map(csvCell).join(',')).join('\r\n');
+}
+
+export function developmentsCSV(list: Development[]): string {
+  const header = [
+    'Market',
+    'Title',
+    'Official Title',
+    'Regulator',
+    'Instrument',
+    'Status',
+    'Impact',
+    'Applicability',
+    'Themes',
+    'Last Updated',
+    'Effective Date',
+    'Latest Update',
+    'What It Means for Buy-Side',
+    'Source URL',
+  ];
+  const rows = list.map((d) => [
+    MARKETS[d.market].shortName,
+    d.title,
+    d.officialTitle,
+    d.regulator,
+    TYPES[d.instrumentType].label,
+    STATUSES[d.status].label,
+    IMPACTS[d.impact].label,
+    APPLICABILITY[d.applicability].label,
+    d.themes.map((t) => THEMES[t].short).join('; '),
+    d.lastUpdated,
+    d.effectiveDate ?? '',
+    d.latestUpdate,
+    d.buySideImpact,
+    d.sourceUrl,
+  ]);
+  return toCSV([header, ...rows]);
 }
 
 export interface BriefingOptions {
@@ -25,9 +61,10 @@ export function briefingMarkdown(list: Development[], opts: BriefingOptions): st
   out.push(`_Prepared ${formatDate(opts.today)}. ${list.length} developments._`, '');
 
   const high = list.filter((d) => d.impact === 'high');
+  const keyItems = high.length ? high : list.slice(0, 3);
   out.push('## Key messages', '');
-  if (high.length === 0) out.push('- No high-impact developments in scope.');
-  for (const d of high) out.push(`- **${MARKETS[d.market].shortName} – ${d.title}:** ${d.latestUpdate}`);
+  if (keyItems.length === 0) out.push('- No developments in scope.');
+  for (const d of keyItems) out.push(`- **${MARKETS[d.market].shortName} – ${d.title}:** ${d.latestUpdate}`);
   out.push('');
 
   if (opts.upcoming.length) {

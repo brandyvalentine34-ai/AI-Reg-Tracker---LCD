@@ -58,7 +58,7 @@ export function Briefing({ scoped }: { scoped: Development[] }) {
               </Button>
               {!IS_PREVIEW && (
                 <>
-                  <Button disabled={!items.length} onClick={() => downloadFile('ai-regulatory-briefing.md', markdown(), 'text/markdown;charset=utf-8')}>
+                  <Button disabled={!items.length} onClick={() => downloadFile(`ai-regulatory-briefing-${ws.today}.md`, markdown(), 'text/markdown;charset=utf-8')}>
                     <Download className="h-4 w-4" /> Download .md
                   </Button>
                   <Button variant="primary" disabled={!items.length} onClick={() => window.print()}>

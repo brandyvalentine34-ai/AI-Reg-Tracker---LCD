@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { AlertTriangle, ExternalLink, Link2, ShieldCheck, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { AlertTriangle, Check, ExternalLink, Link2, ShieldCheck, X } from 'lucide-react';
 import type { Development, Theme } from '../types';
 import { MARKETS } from '../data/markets';
 import { useWorkspace } from '../state/workspace';
@@ -28,10 +28,13 @@ export function DevelopmentDrawer({
 }) {
   const ws = useWorkspace();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [copied, setCopied] = useState(false);
   const { markRead } = ws;
 
   useEffect(() => {
+    setCopied(false);
     if (!d) return;
+    const prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     markRead(d);
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -41,6 +44,7 @@ export function DevelopmentDrawer({
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prev;
+      prevFocus?.focus();
     };
   }, [d, markRead, onClose]);
 
@@ -64,12 +68,23 @@ export function DevelopmentDrawer({
               <WatchButton watched={ws.isWatched(d.id)} onToggle={() => ws.toggleWatch(d.id)} size="md" />
               <button
                 type="button"
-                title="Copy link"
-                aria-label="Copy link to this development"
-                onClick={() => navigator.clipboard?.writeText(window.location.href).catch(() => {})}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                title={copied ? 'Link copied' : 'Copy link'}
+                aria-label={copied ? 'Link copied to clipboard' : 'Copy link to this development'}
+                onClick={() =>
+                  navigator.clipboard
+                    ?.writeText(window.location.href)
+                    .then(() => {
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 1800);
+                    })
+                    .catch(() => {})
+                }
+                className={cx(
+                  'inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors',
+                  copied ? 'bg-emerald-50 text-emerald-600' : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600',
+                )}
               >
-                <Link2 className="h-5 w-5" />
+                {copied ? <Check className="h-5 w-5" /> : <Link2 className="h-5 w-5" />}
               </button>
               <button
                 ref={closeRef}

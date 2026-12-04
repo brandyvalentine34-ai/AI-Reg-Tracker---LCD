@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Development } from '../types';
 import { EMPTY_FILTERS, activeFilterCount, collectMilestones, matchesFilters, nextMilestone, sortDevelopments } from '../lib/filters';
-import { briefingMarkdown, toCSV } from '../lib/export';
+import { briefingMarkdown, developmentsCSV, toCSV } from '../lib/export';
 import { addDays, daysBetween, formatDate, formatDayMonthYear, quarterKey, relativeDays } from '../lib/dates';
 import { parseHash, buildHash } from '../state/router';
 
@@ -100,11 +100,29 @@ describe('exports', () => {
     expect(toCSV([['a', 'b,c', 'say "hi"']])).toBe('a,"b,c","say ""hi"""');
   });
 
+  it('exports developments as CSV with proper escaping', () => {
+    const csv = developmentsCSV([dev({ title: 'AI, "Governance" Act', regulator: 'ESMA', themes: ['governance', 'genai'] })]);
+    const lines = csv.split('\r\n');
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toContain('Market,Title,Official Title,Regulator');
+    expect(lines[1]).toContain('"AI, ""Governance"" Act"');
+    expect(lines[1]).toContain('Governance; GenAI');
+  });
+
   it('builds a markdown briefing', () => {
     const md = briefingMarkdown([dev({ impact: 'high' })], { title: 'Update', today: '2026-10-08', upcoming: [] });
     expect(md).toContain('# Update');
     expect(md).toContain('## Key messages');
     expect(md).not.toContain('Do, "the" thing');
+  });
+
+  it('falls back to top developments in markdown key messages when none are high impact', () => {
+    const md = briefingMarkdown([dev({ title: 'Medium Guidance', impact: 'medium', latestUpdate: 'Consultation opened.' })], {
+      title: 'Update',
+      today: '2026-10-08',
+      upcoming: [],
+    });
+    expect(md).toContain('**EU – Medium Guidance:** Consultation opened.');
   });
 });
 

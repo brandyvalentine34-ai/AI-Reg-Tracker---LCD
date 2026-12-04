@@ -17,11 +17,11 @@ const PRESETS: { label: string; markets: MarketId[] }[] = [
 
 export function FootprintDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ws = useWorkspace();
-  const [draft, setDraft] = useState<MarketId[]>(ws.footprint);
+  const [draft, setDraft] = useState<MarketId[]>(() => ws.footprint.filter((m) => m !== 'global'));
 
   useEffect(() => {
     if (!open) return;
-    setDraft(ws.footprint);
+    setDraft(ws.footprint.filter((m) => m !== 'global'));
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);

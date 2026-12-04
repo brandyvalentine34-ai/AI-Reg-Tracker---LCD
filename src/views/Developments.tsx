@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CheckCheck, Search, SlidersHorizontal, X } from 'lucide-react';
+import { CheckCheck, Download, Search, SlidersHorizontal, X } from 'lucide-react';
 import type { Development, Filters, SortKey, Theme } from '../types';
 import { useWorkspace } from '../state/workspace';
 import { MARKETS, MARKET_ORDER } from '../data/markets';
@@ -16,6 +16,7 @@ import {
   TYPE_ORDER,
 } from '../lib/taxonomy';
 import { EMPTY_FILTERS, activeFilterCount, matchesFilters, sortDevelopments } from '../lib/filters';
+import { IS_PREVIEW, developmentsCSV, exportFile } from '../lib/export';
 import { DevelopmentRow } from '../components/DevelopmentRow';
 import { Flag } from '../components/Flag';
 import { Button, EmptyState, PageHeader, cx } from '../components/ui';
@@ -78,11 +79,12 @@ export function Developments({
 }) {
   const ws = useWorkspace();
   const [panelOpen, setPanelOpen] = useState(false);
-  const ctx = { watchlist: ws.watchlist, isUnread: ws.isUnread };
+  const [exported, setExported] = useState(false);
+  const ctx = useMemo(() => ({ watchlist: ws.watchlist, isUnread: ws.isUnread }), [ws.watchlist, ws.isUnread]);
 
   const results = useMemo(
     () => sortDevelopments(all.filter((d) => matchesFilters(d, filters, ctx)), sort, ws.today),
-    [all, filters, sort, ws.today, ws.watchlist, ws.isUnread],
+    [all, filters, sort, ws.today, ctx],
   );
 
   /** Facet counts reflect all other active filters (standard faceted-search behaviour). */
@@ -150,11 +152,25 @@ export function Developments({
         title="Developments"
         description="Every tracked law, rule, guidance, consultation and enforcement action, assessed for buy-side impact."
         actions={
-          unreadInResults.length > 0 && (
-            <Button onClick={() => ws.markAllRead(results)}>
-              <CheckCheck className="h-3.5 w-3.5" /> Mark {unreadInResults.length} as read
+          <>
+            <Button
+              disabled={results.length === 0}
+              onClick={() => {
+                exportFile(`ai-reg-developments-${ws.today}.csv`, developmentsCSV(results), 'text/csv;charset=utf-8');
+                if (IS_PREVIEW) {
+                  setExported(true);
+                  setTimeout(() => setExported(false), 1800);
+                }
+              }}
+            >
+              <Download className="h-3.5 w-3.5" /> {exported ? 'Copied CSV' : IS_PREVIEW ? 'Copy CSV' : 'Export CSV'}
             </Button>
-          )
+            {unreadInResults.length > 0 && (
+              <Button onClick={() => ws.markAllRead(results)}>
+                <CheckCheck className="h-3.5 w-3.5" /> Mark {unreadInResults.length} as read
+              </Button>
+            )}
+          </>
         }
       />
 
