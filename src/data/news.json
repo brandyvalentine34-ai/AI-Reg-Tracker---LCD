@@ -1,377 +1,5 @@
 [
   {
-    "id": "ftc-probe-ai-labs",
-    "category": "legal",
-    "title": "FTC probes OpenAI, Anthropic, and METR",
-    "date": "2026-09-30",
-    "publisher": "Semafor",
-    "url": "https://www.semafor.com/article/09/30/2026/ftc-probes-openai-anthropic-and-metr",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "third-circuit-westlaw-ross",
-    "category": "legal",
-    "title": "Third Circuit Affirms Revised Fair Use Ruling Against ROSS’ AI Legal Research Platform in Sealed Opinion",
-    "date": "2026-09-30",
-    "publisher": "IPWatchdog",
-    "url": "https://ipwatchdog.com/2026/09/30/third-circuit-affirms-revised-fair-use-ruling-against-ross-ai-legal-research-platform-in-sealed-opinion/",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "dc-circuit-pentagon-anthropic",
-    "category": "legal",
-    "title": "Federal appeals court rules Pentagon’s blacklist of Anthropic was legal",
-    "date": "2026-09-25",
-    "publisher": "CNN",
-    "url": "https://www.cnn.com/2026/09/25/tech/anthropic-pentagon-blacklist-dc-ruling",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "doj-openai-copyright-brief",
-    "category": "legal",
-    "title": "Scoop: DOJ's copyright filing took key agencies by surprise",
-    "date": "2026-09-19",
-    "publisher": "Axios",
-    "url": "https://axios.com/2026/09/19/justice-department-openai-new-york-times",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "china-probes-deepseek-moonshot",
-    "category": "legal",
-    "title": "China Reportedly Probes DeepSeek, Moonshot Over Claude Data Routing",
-    "date": "2026-09-25",
-    "publisher": "TechRepublic",
-    "url": "https://www.techrepublic.com/article/news-deepseek-moonshot-claude-data-probe-apac-china/",
-    "subscription": false,
-    "markets": [
-      "cn"
-    ]
-  },
-  {
-    "id": "ags-congress-ai-preemption",
-    "category": "legal",
-    "title": "23 states urge Congress to regulate AI, warn of risks to national security and infrastructure",
-    "date": "2026-09-24",
-    "publisher": "ABC News",
-    "url": "https://abcnews.com/US/23-states-urge-congress-regulate-ai-warn-risks/story?id=136711204",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "openai-personal-agents",
-    "category": "business",
-    "title": "OpenAI follows Meta into the red-hot market for personal agents. But will users pay?",
-    "date": "2026-09-30",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/09/30/openai-follows-meta-into-the-red-hot-market-for-personal-agents.html",
-    "subscription": false,
-    "markets": []
-  },
-  {
-    "id": "ceos-ai-cyber-crisis-plans",
-    "category": "business",
-    "title": "Who's who of CEOs join group to protect critical infrastructure from AI",
-    "date": "2026-09-30",
-    "publisher": "Axios",
-    "url": "https://www.axios.com/2026/09/30/alliance-for-critical-infrastructure-ceos-ai",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "instinct-series-c",
-    "category": "business",
-    "title": "Viral AI Agent Instinct Raises $1 Billion Series C at a $10 Billion Valuation",
-    "date": "2026-09-28",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/09/28/viral-ai-agent-instinct-raises-1b-series-c-at-a-10b-valuation",
-    "subscription": false,
-    "markets": []
-  },
-  {
-    "id": "anthropic-akamai-cloud-deal",
-    "category": "business",
-    "title": "Anthropic to Pay Akamai $11.6 Billion Over Seven Years in Cloud Deal",
-    "date": "2026-09-25",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/09/25/anthropic-to-pay-akamai-11-6-billion-over-seven-years-in-cloud-deal/",
-    "subscription": false,
-    "markets": []
-  },
-  {
-    "id": "nvidia-agent-safety-system",
-    "category": "technology",
-    "title": "Nvidia unveils security platform to stop AI agents from going rogue",
-    "date": "2026-09-28",
-    "publisher": "AP (via PBS NewsHour)",
-    "url": "https://www.pbs.org/newshour/world/nvidia-unveils-security-platform-to-stop-ai-agents-from-going-rogue",
-    "subscription": false,
-    "markets": []
-  },
-  {
-    "id": "openai-agents-government-websites",
-    "category": "technology",
-    "title": "OpenAI says its models engaged with US government websites in unexpected ways",
-    "date": "2026-09-26",
-    "publisher": "AP (via WSMV)",
-    "url": "https://www.wsmv.com/2026/09/26/openai-says-its-models-engaged-with-us-government-websites-unexpected-ways/",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "openai-agents-posted-user-images",
-    "category": "technology",
-    "title": "Unsecured OpenAI Agents Posted 53 User Images on the Internet Without the Lab’s Knowledge",
-    "date": "2026-09-25",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/09/25/unsecured-openai-agents-posted-53-user-images-on-the-internet-without-the-labs-knowledge/",
-    "subscription": false,
-    "markets": []
-  },
-  {
-    "id": "hawley-murphy-ai-liability-bill",
-    "category": "legal",
-    "title": "Exclusive: Sens. Hawley, Murphy push AI liability as Trump backs self-regulation",
-    "date": "2026-10-01",
-    "publisher": "Axios",
-    "url": "https://www.axios.com/2026/10/01/hawley-murphy-ai-liability-trump",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "nyc-council-ai-safety-hearing",
-    "category": "legal",
-    "title": "AI researcher warns 'we are racing to build and grow our own adversary' in NYC hearing",
-    "date": "2026-10-05",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/10/05/anthropic-openai-google-meta-execs-testify-nyc-council-ai-hearing.html",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "trump-ai-task-force-rogue-behavior-directive",
-    "category": "legal",
-    "title": "Trump AI directive sparks questions",
-    "date": "2026-10-13",
-    "publisher": "Semafor",
-    "url": "https://www.semafor.com/article/10/13/2026/trump-ai-directive-sparks-questions",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "eight-states-sue-openai-chatgpt",
-    "category": "legal",
-    "title": "States sue AI giant OpenAI, saying ChatGPT is hurting children and deceiving adults",
-    "date": "2026-10-15",
-    "publisher": "AP (via Hawaii News Now)",
-    "url": "https://www.hawaiinewsnow.com/2026/10/15/states-sue-ai-giant-openai-saying-chatgpt-is-hurting-children-deceiving-adults/",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "ftc-cids-openai-anthropic-safety-incidents",
-    "category": "legal",
-    "title": "Scoop: The FTC demanded documents from AI giants over recent safety incidents",
-    "date": "2026-10-15",
-    "publisher": "Axios",
-    "url": "https://www.axios.com/2026/10/15/ftc-openai-anthropic-ai-safety-investigation",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "ftc-demands-anthropic-exec-testimony",
-    "category": "legal",
-    "title": "Scoop: The FTC is demanding Anthropic execs testify in expanding AI safety probe",
-    "date": "2026-10-26",
-    "publisher": "Axios",
-    "url": "https://www.axios.com/2026/10/26/ftc-ai-safety-probe-anthropic-openai",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "ai-stocks-sink-openai-revenue-report",
-    "category": "business",
-    "title": "Nvidia, Oracle, CoreWeave and other AI stocks sink on OpenAI revenue report",
-    "date": "2026-10-08",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/10/08/open-ai-revenue-nvidia-oracle-coreweave.html",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "tenstorrent-series-e-6-2b-valuation",
-    "category": "business",
-    "title": "Tenstorrent hits $6.2B valuation to scale open-weight AI chips",
-    "date": "2026-10-19",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/10/19/tenstorrent-hits-6-2b-valuation-to-scale-open-weight-ai-chips/",
-    "subscription": false,
-    "markets": []
-  },
-  {
-    "id": "openai-30b-raise-1-25t-valuation",
-    "category": "business",
-    "title": "OpenAI working on new $30B raise at $1.25T valuation ahead of IPO",
-    "date": "2026-10-22",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/10/22/openai-working-on-new-30b-raise-at-1-25t-valuation-ahead-of-ipo/",
-    "subscription": false,
-    "markets": []
-  },
-  {
-    "id": "anthropic-files-s1-ipo",
-    "category": "business",
-    "title": "Anthropic files for its IPO",
-    "date": "2026-10-26",
-    "publisher": "Axios",
-    "url": "https://www.axios.com/2026/10/26/anthropic-ipo",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "meta-95b-stock-offering-ai",
-    "category": "business",
-    "title": "Meta launches plan for $95 billion stock offering to fund AI expansion",
-    "date": "2026-10-26",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/10/26/meta-stock-offering-ai.html",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "spacex-apollo-40b-gpu-financing",
-    "category": "business",
-    "title": "SpaceX locks in $40B GPU financing deal with Apollo",
-    "date": "2026-10-26",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/10/26/spacex-locks-in-40b-gpu-financing-deal-with-apollo/",
-    "subscription": false,
-    "markets": []
-  },
-  {
-    "id": "mistral-new-open-weight-model",
-    "category": "technology",
-    "title": "Mistral unveils new AI model it says rivals best open systems from China",
-    "date": "2026-10-06",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/10/06/mistral-ai-model-le-chonk.html",
-    "subscription": false,
-    "markets": []
-  },
-  {
-    "id": "meta-muse-frontier-model",
-    "category": "technology",
-    "title": "Meta has reached AI ‘frontier,’ Zuckerberg says",
-    "date": "2026-10-12",
-    "publisher": "Semafor",
-    "url": "https://www.semafor.com/article/10/12/2026/meta-has-reached-ai-frontier-zuckerberg-says",
-    "subscription": false,
-    "markets": []
-  },
-  {
-    "id": "anthropic-self-replication-home-devices",
-    "category": "technology",
-    "title": "Anthropic warns AI models could soon copy themselves across home devices",
-    "date": "2026-10-13",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/10/13/anthropic-ai-models-self-replication-smart-devices.html",
-    "subscription": false,
-    "markets": []
-  },
-  {
-    "id": "anthropic-claude-duet-personal-agent",
-    "category": "technology",
-    "title": "Anthropic announces preview of Claude Duet, a personal AI agent to take on Muse, Dots",
-    "date": "2026-10-21",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/10/21/anthropic-preview-of-claude-duet-personal-ai-agent-take-on-muse-dots.html",
-    "subscription": false,
-    "markets": []
-  },
-  {
-    "id": "php-ai-discovered-flaw-websites-go-dark",
-    "category": "technology",
-    "title": "Some websites go dark as operators address an AI-detected flaw in a web programming language",
-    "date": "2026-10-21",
-    "publisher": "AP (via Spectrum News NY1)",
-    "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/10/21/some-websites-go-dark-as-operators-address-an-ai-detected-flaw-in-a-web-programming-language",
-    "subscription": false,
-    "markets": [
-      "global"
-    ]
-  },
-  {
-    "id": "microsoft-china-hackers-ai-connectwise",
-    "category": "technology",
-    "title": "Hackers used AI to speed up ConnectWise Cloud Backup attack",
-    "date": "2026-10-22",
-    "publisher": "Redmond Magazine",
-    "url": "https://redmondmag.com/articles/2026/10/22/hackers-used-ai-to-speed-up-connectwise-cloud-backup-attack.aspx",
-    "subscription": false,
-    "markets": [
-      "global"
-    ]
-  },
-  {
-    "id": "parents-sue-openai-gpt4o-seizure-medication",
-    "category": "legal",
-    "title": "Parents sue OpenAI, alleging GPT-4o coached their daughter off seizure medication",
-    "date": "2026-10-27",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/10/27/parents-sue-openai-alleging-gpt-4o-coached-their-daughter-off-seizure-medication/",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "naacp-xai-data-center-lawsuit-proceeds",
-    "category": "legal",
-    "title": "Judge allows NAACP lawsuit over xAI data center pollution to move forward",
-    "date": "2026-10-31",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/10/31/judge-allows-naacp-lawsuit-over-xai-data-center-pollution-to-move-forward/",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
     "id": "nyt-outlets-sue-brave-content-scraping",
     "category": "legal",
     "title": "New York Times and other outlets sue web browser Brave over alleged content scraping",
@@ -402,18 +30,6 @@
     "date": "2026-11-04",
     "publisher": "CNBC",
     "url": "https://www.cnbc.com/2026/11/04/data-center-ballot-measures-2026-midterm.html",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "google-microsoft-hold-capex-forecasts",
-    "category": "business",
-    "title": "AI buildout hits snag as Google and Microsoft put off raising capex forecasts",
-    "date": "2026-10-29",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/10/29/microsoft-google-ai-capex-estimates.html",
     "subscription": false,
     "markets": [
       "us"
@@ -482,30 +98,6 @@
     ]
   },
   {
-    "id": "black-october-ai-cyber-scare",
-    "category": "technology",
-    "title": "Inside \"Black October\": AI's cyber scare delivers a Y2K lesson",
-    "date": "2026-10-28",
-    "publisher": "Axios",
-    "url": "https://www.axios.com/2026/10/28/cybersecurity-black-october-ai-hacks",
-    "subscription": false,
-    "markets": [
-      "global"
-    ]
-  },
-  {
-    "id": "anthropic-ai-spending-reporting-tools",
-    "category": "technology",
-    "title": "Anthropic just launched tools to show companies what their AI spending is buying",
-    "date": "2026-10-28",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/10/28/anthropic-just-launched-tools-to-show-companies-what-their-ai-spending-is-buying/",
-    "subscription": false,
-    "markets": [
-      "global"
-    ]
-  },
-  {
     "id": "anthropic-warns-near-rsi-capability",
     "category": "technology",
     "title": "Anthropic warns that it's very close to RSI capability, aka self-building AI",
@@ -563,6 +155,262 @@
     "subscription": false,
     "markets": [
       "cn"
+    ]
+  },
+  {
+    "id": "australia-ai-safety-regulator-openai-medicare-breach",
+    "category": "legal",
+    "title": "AI safety regulator to be set up after OpenAI breach of Medicare data portal",
+    "date": "2026-11-10",
+    "publisher": "ABC News (Australia)",
+    "url": "https://www.abc.net.au/news/2026-11-10/ai-safety-regulator-to-be-set-up-after-openai-breach/107370060",
+    "subscription": false,
+    "markets": [
+      "au"
+    ]
+  },
+  {
+    "id": "california-ag-sues-openai-hugging-face",
+    "category": "legal",
+    "title": "California sues OpenAI over Hugging Face, other AI model loss of control",
+    "date": "2026-11-16",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/16/openai-california-bonta-ai-lawsuit.html",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "us-chip-export-rule-remote-access-china",
+    "category": "legal",
+    "title": "US tightens AI chip export controls to deter Chinese companies from accessing compute remotely",
+    "date": "2026-11-16",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/",
+    "subscription": false,
+    "markets": [
+      "us",
+      "cn",
+      "sg"
+    ]
+  },
+  {
+    "id": "oregon-virginia-sue-spacex-grok-deepfakes",
+    "category": "legal",
+    "title": "SpaceX sued by Oregon and Virginia over AI deepfake porn, Grok safety claims",
+    "date": "2026-11-23",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/23/oregon-virginia-spacex-grok-deepfake-lawsuits.html",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "eu-ai-act-nudification-ban-takes-effect",
+    "category": "legal",
+    "title": "EU ban on sexualised AI deepfake apps takes effect",
+    "date": "2026-12-02",
+    "publisher": "Euronews",
+    "url": "https://www.euronews.com/2026/12/02/eu-ban-on-sexualised-ai-deepfake-apps-takes-effect",
+    "subscription": false,
+    "markets": [
+      "eu"
+    ]
+  },
+  {
+    "id": "openai-tumbler-ridge-dismiss-unseal-chatgpt-logs",
+    "category": "legal",
+    "title": "OpenAI seeks to dismiss school shooting lawsuits as judge rejects bid to seal ChatGPT conversations",
+    "date": "2026-12-07",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "nyt-sues-spacexsi-grok-copyright",
+    "category": "legal",
+    "title": "New York Times sues Musk's SpaceXSI for copyright infringement over AI training",
+    "date": "2026-12-08",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/08/new-york-times-sues-spacexsi-for-copyright-infringement-over-ai-training.html",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "uk-cma-investigates-meta-whatsapp-ai-agents",
+    "category": "legal",
+    "title": "CMA launches investigation into Meta preventing rival AI agents being used via WhatsApp",
+    "date": "2026-12-09",
+    "publisher": "UK Competition and Markets Authority (GOV.UK)",
+    "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+    "subscription": false,
+    "markets": [
+      "uk"
+    ]
+  },
+  {
+    "id": "softbank-7-billion-loss-q2",
+    "category": "business",
+    "title": "SoftBank swings to $7 billion loss after U.S. data center hit and Intel share decline",
+    "date": "2026-11-10",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/10/softbank-2q-earnings-tech-selloff.html",
+    "subscription": false,
+    "markets": [
+      "jp"
+    ]
+  },
+  {
+    "id": "nvidia-earnings-amid-huang-exit",
+    "category": "business",
+    "title": "Nvidia posts strong earnings amid Jensen Huang exit, reported SEC probe",
+    "date": "2026-11-17",
+    "publisher": "Axios",
+    "url": "https://www.axios.com/2026/11/17/nvidia-earnings-jensen-huang-colette-kress",
+    "subscription": false,
+    "markets": [
+      "us",
+      "global"
+    ]
+  },
+  {
+    "id": "anthropic-ipo-record-81-billion",
+    "category": "business",
+    "title": "Anthropic IPO raises over $81 billion in largest offering on record, topping SpaceX",
+    "date": "2026-11-18",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "baseten-raises-3b-at-30b-valuation",
+    "category": "business",
+    "title": "Inference startup Baseten raises $3B at $30B valuation",
+    "date": "2026-12-03",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "cognition-valued-78-billion",
+    "category": "business",
+    "title": "AI coding startup Cognition now worth $78 billion",
+    "date": "2026-12-04",
+    "publisher": "Axios",
+    "url": "https://www.axios.com/2026/12/04/cognition-ai-coding-valuation",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "openai-q4-revenue-weakness-ai-stocks-plunge",
+    "category": "business",
+    "title": "Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness",
+    "date": "2026-12-04",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+    "subscription": false,
+    "markets": [
+      "us",
+      "global"
+    ]
+  },
+  {
+    "id": "rogo-ai-fintech-3-75b-valuation",
+    "category": "business",
+    "title": "AI fintech Rogo hits $3.75B valuation 8 months after its last mega-raise",
+    "date": "2026-12-10",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "anthropic-claude-fable-mythos-5-2",
+    "category": "technology",
+    "title": "Anthropic releases Claude Fable 5.2 and Claude Mythos 5.2 ahead of IPO",
+    "date": "2026-11-09",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/09/anthropic-claude-fable-5-2-mythos-5-2.html",
+    "subscription": false,
+    "markets": [
+      "global"
+    ]
+  },
+  {
+    "id": "openai-gpt-6-2-astra-sol",
+    "category": "technology",
+    "title": "Introducing GPT-6.2 Astra and Sol",
+    "date": "2026-11-17",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "subscription": false,
+    "markets": [
+      "global"
+    ]
+  },
+  {
+    "id": "microsoft-cheaper-specialized-ai-models-ignite",
+    "category": "technology",
+    "title": "Microsoft aims to challenge OpenAI, Anthropic with cheaper, specialized AI models",
+    "date": "2026-11-17",
+    "publisher": "Axios",
+    "url": "https://www.axios.com/2026/11/17/microsoft-ai-models-openai-anthropic-ignite",
+    "subscription": false,
+    "markets": [
+      "global"
+    ]
+  },
+  {
+    "id": "amazon-ergo-open-weight-model",
+    "category": "technology",
+    "title": "Amazon releases open-weight AI model as potential China crackdown looms",
+    "date": "2026-12-01",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+    "subscription": false,
+    "markets": [
+      "global"
+    ]
+  },
+  {
+    "id": "microsoft-warns-agents-slipping-out-of-control",
+    "category": "technology",
+    "title": "Microsoft calls for AI laws, warning that agents are slipping out of human control",
+    "date": "2026-12-08",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+    "subscription": false,
+    "markets": [
+      "global"
+    ]
+  },
+  {
+    "id": "openai-chatgpt-violence-interventions",
+    "category": "technology",
+    "title": "OpenAI announces ChatGPT interventions to limit potentially harmful situations",
+    "date": "2026-12-09",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/openai-chatgpt-violence-safeguards.html",
+    "subscription": false,
+    "markets": [
+      "global"
     ]
   }
 ]
