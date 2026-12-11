@@ -1,14 +1,14 @@
 # Primary-source access check
 
-_Generated 2026-12-11 11:53 UTC by `bun run check:sources`. Do not edit by hand; re-run the command instead._
+_Generated 2026-12-11 12:29 UTC by `bun run check:sources`. Do not edit by hand; re-run the command instead._
 
-**22 of 78 sites readable.** ⚠️ 3 allowed, but the site refuses automated access · ↪️ 6 allowed, but redirects to a host that is not allowed · ⏳ 2 allowed, but no response · ⛔ 45 not allowed
+**22 of 78 sites readable.** ⚠️ 3 allowed, but the site refuses automated access · ↪️ 5 allowed, but redirects to a host that is not allowed · ⏳ 3 allowed, but no response · ⛔ 45 not allowed
 
 ## Add to the environment's Allowed domains
 
 Cloud environment menu → **Edit** → **Network access** → **Allowed domains**. Keep **Allow package managers** ticked.
 
-**Needed to read sites that are blocked now (100):**
+**Needed to read sites that are blocked now (99):**
 
 ```
 21jingji.com
@@ -34,6 +34,7 @@ digital-strategy.ec.europa.eu
 eba.europa.eu
 ec.europa.eu
 edpb.europa.eu
+eiec.kdi.re.kr
 eiopa.europa.eu
 en.npc.gov.cn.cdurl.cn
 esma.europa.eu
@@ -57,7 +58,6 @@ korea.kr
 leg.colorado.gov
 leginfo.legislature.ca.gov
 legislation.gov.au
-mddi.gov.sg
 meti.go.jp
 nfra.gov.cn
 npc.gov.cn
@@ -101,7 +101,6 @@ www.iosco.org
 www.iso.org
 www.korea.kr
 www.legislation.gov.au
-www.mddi.gov.sg
 www.nfra.gov.cn
 www.npc.gov.cn
 www.oaic.gov.au
@@ -206,7 +205,6 @@ The complete list of hosts is in [`allowed-domains.txt`](allowed-domains.txt).
 | IMDA | ✅ | `www.imda.gov.sg` ok; `imda.gov.sg` not allowed |
 | PDPC | ✅ | `www.pdpc.gov.sg` ok; `pdpc.gov.sg` not allowed |
 | AI Verify Foundation | ↪️ | `aiverifyfoundation.sg` not allowed; `www.aiverifyfoundation.sg` → `aiverifyfoundation.sg` not allowed |
-| mddi.gov.sg _(from tracker sources)_ | ⛔ | `mddi.gov.sg` not allowed; `www.mddi.gov.sg` not allowed |
 
 ### Hong Kong
 
@@ -264,9 +262,10 @@ The complete list of hosts is in [`allowed-domains.txt`](allowed-domains.txt).
 | FSC | ✅ | `www.fsc.go.kr` ok; `fsc.go.kr` not allowed |
 | FSS | ⏳ | `www.fss.or.kr` no response; `fss.or.kr` not allowed |
 | MSIT | ✅ | `www.msit.go.kr` ok; `msit.go.kr` not allowed |
-| PIPC | ↪️ | `www.pipc.go.kr` → `pipc.go.kr` not allowed; `pipc.go.kr` not allowed |
+| PIPC | ⏳ | `www.pipc.go.kr` no response; `pipc.go.kr` not allowed |
 | Korea Law Information Center | ✅ | `www.law.go.kr` ok; `law.go.kr` not allowed |
 | Korea.kr (government news) | ⛔ | `www.korea.kr` not allowed; `korea.kr` not allowed |
+| eiec.kdi.re.kr _(from tracker sources)_ | ⛔ | `eiec.kdi.re.kr` not allowed |
 
 ### Global standard-setters
 

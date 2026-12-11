@@ -564,5 +564,261 @@
     "markets": [
       "cn"
     ]
+  },
+  {
+    "id": "australia-ai-safety-regulator-openai-medicare-breach",
+    "category": "legal",
+    "title": "AI safety regulator to be set up after OpenAI breach of Medicare data portal",
+    "date": "2026-11-10",
+    "publisher": "ABC News (Australia)",
+    "url": "https://www.abc.net.au/news/2026-11-10/ai-safety-regulator-to-be-set-up-after-openai-breach/107370060",
+    "subscription": false,
+    "markets": [
+      "au"
+    ]
+  },
+  {
+    "id": "california-ag-sues-openai-hugging-face",
+    "category": "legal",
+    "title": "California sues OpenAI over Hugging Face, other AI model loss of control",
+    "date": "2026-11-16",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/16/openai-california-bonta-ai-lawsuit.html",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "us-chip-export-rule-remote-access-china",
+    "category": "legal",
+    "title": "US tightens AI chip export controls to deter Chinese companies from accessing compute remotely",
+    "date": "2026-11-16",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/",
+    "subscription": false,
+    "markets": [
+      "us",
+      "cn",
+      "sg"
+    ]
+  },
+  {
+    "id": "oregon-virginia-sue-spacex-grok-deepfakes",
+    "category": "legal",
+    "title": "SpaceX sued by Oregon and Virginia over AI deepfake porn, Grok safety claims",
+    "date": "2026-11-23",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/23/oregon-virginia-spacex-grok-deepfake-lawsuits.html",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "eu-ai-act-nudification-ban-takes-effect",
+    "category": "legal",
+    "title": "EU ban on sexualised AI deepfake apps takes effect",
+    "date": "2026-12-02",
+    "publisher": "Euronews",
+    "url": "https://www.euronews.com/2026/12/02/eu-ban-on-sexualised-ai-deepfake-apps-takes-effect",
+    "subscription": false,
+    "markets": [
+      "eu"
+    ]
+  },
+  {
+    "id": "openai-tumbler-ridge-dismiss-unseal-chatgpt-logs",
+    "category": "legal",
+    "title": "OpenAI seeks to dismiss school shooting lawsuits as judge rejects bid to seal ChatGPT conversations",
+    "date": "2026-12-07",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "nyt-sues-spacexsi-grok-copyright",
+    "category": "legal",
+    "title": "New York Times sues Musk's SpaceXSI for copyright infringement over AI training",
+    "date": "2026-12-08",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/08/new-york-times-sues-spacexsi-for-copyright-infringement-over-ai-training.html",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "uk-cma-investigates-meta-whatsapp-ai-agents",
+    "category": "legal",
+    "title": "CMA launches investigation into Meta preventing rival AI agents being used via WhatsApp",
+    "date": "2026-12-09",
+    "publisher": "UK Competition and Markets Authority (GOV.UK)",
+    "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+    "subscription": false,
+    "markets": [
+      "uk"
+    ]
+  },
+  {
+    "id": "softbank-7-billion-loss-q2",
+    "category": "business",
+    "title": "SoftBank swings to $7 billion loss after U.S. data center hit and Intel share decline",
+    "date": "2026-11-10",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/10/softbank-2q-earnings-tech-selloff.html",
+    "subscription": false,
+    "markets": [
+      "jp"
+    ]
+  },
+  {
+    "id": "nvidia-earnings-amid-huang-exit",
+    "category": "business",
+    "title": "Nvidia posts strong earnings amid Jensen Huang exit, reported SEC probe",
+    "date": "2026-11-17",
+    "publisher": "Axios",
+    "url": "https://www.axios.com/2026/11/17/nvidia-earnings-jensen-huang-colette-kress",
+    "subscription": false,
+    "markets": [
+      "us",
+      "global"
+    ]
+  },
+  {
+    "id": "anthropic-ipo-record-81-billion",
+    "category": "business",
+    "title": "Anthropic IPO raises over $81 billion in largest offering on record, topping SpaceX",
+    "date": "2026-11-18",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "baseten-raises-3b-at-30b-valuation",
+    "category": "business",
+    "title": "Inference startup Baseten raises $3B at $30B valuation",
+    "date": "2026-12-03",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "cognition-valued-78-billion",
+    "category": "business",
+    "title": "AI coding startup Cognition now worth $78 billion",
+    "date": "2026-12-04",
+    "publisher": "Axios",
+    "url": "https://www.axios.com/2026/12/04/cognition-ai-coding-valuation",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "openai-q4-revenue-weakness-ai-stocks-plunge",
+    "category": "business",
+    "title": "Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness",
+    "date": "2026-12-04",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+    "subscription": false,
+    "markets": [
+      "us",
+      "global"
+    ]
+  },
+  {
+    "id": "rogo-ai-fintech-3-75b-valuation",
+    "category": "business",
+    "title": "AI fintech Rogo hits $3.75B valuation 8 months after its last mega-raise",
+    "date": "2026-12-10",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "anthropic-claude-fable-mythos-5-2",
+    "category": "technology",
+    "title": "Anthropic releases Claude Fable 5.2 and Claude Mythos 5.2 ahead of IPO",
+    "date": "2026-11-09",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/09/anthropic-claude-fable-5-2-mythos-5-2.html",
+    "subscription": false,
+    "markets": [
+      "global"
+    ]
+  },
+  {
+    "id": "openai-gpt-6-2-astra-sol",
+    "category": "technology",
+    "title": "Introducing GPT-6.2 Astra and Sol",
+    "date": "2026-11-17",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "subscription": false,
+    "markets": [
+      "global"
+    ]
+  },
+  {
+    "id": "microsoft-cheaper-specialized-ai-models-ignite",
+    "category": "technology",
+    "title": "Microsoft aims to challenge OpenAI, Anthropic with cheaper, specialized AI models",
+    "date": "2026-11-17",
+    "publisher": "Axios",
+    "url": "https://www.axios.com/2026/11/17/microsoft-ai-models-openai-anthropic-ignite",
+    "subscription": false,
+    "markets": [
+      "global"
+    ]
+  },
+  {
+    "id": "amazon-ergo-open-weight-model",
+    "category": "technology",
+    "title": "Amazon releases open-weight AI model as potential China crackdown looms",
+    "date": "2026-12-01",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+    "subscription": false,
+    "markets": [
+      "global"
+    ]
+  },
+  {
+    "id": "microsoft-warns-agents-slipping-out-of-control",
+    "category": "technology",
+    "title": "Microsoft calls for AI laws, warning that agents are slipping out of human control",
+    "date": "2026-12-08",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+    "subscription": false,
+    "markets": [
+      "global"
+    ]
+  },
+  {
+    "id": "openai-chatgpt-violence-interventions",
+    "category": "technology",
+    "title": "OpenAI announces ChatGPT interventions to limit potentially harmful situations",
+    "date": "2026-12-09",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/openai-chatgpt-violence-safeguards.html",
+    "subscription": false,
+    "markets": [
+      "global"
+    ]
   }
 ]

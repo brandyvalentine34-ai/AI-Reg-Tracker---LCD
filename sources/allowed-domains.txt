@@ -28,6 +28,7 @@ digitalpolicy.gov.hk
 eba.europa.eu
 ec.europa.eu
 edpb.europa.eu
+eiec.kdi.re.kr
 eiopa.europa.eu
 en.npc.gov.cn.cdurl.cn
 esma.europa.eu
@@ -61,7 +62,6 @@ leginfo.legislature.ca.gov
 legislation.gov.au
 legislation.gov.uk
 mas.gov.sg
-mddi.gov.sg
 meti.go.jp
 msit.go.kr
 nfra.gov.cn
@@ -133,7 +133,6 @@ www.law.go.kr
 www.legislation.gov.au
 www.legislation.gov.uk
 www.mas.gov.sg
-www.mddi.gov.sg
 www.meti.go.jp
 www.msit.go.kr
 www.nfra.gov.cn
