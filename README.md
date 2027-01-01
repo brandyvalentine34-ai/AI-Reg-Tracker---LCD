@@ -20,7 +20,7 @@ Workspace state (footprint, watchlist, read status) is stored in the browser's `
 
 ## Coverage
 
-86 developments across 10 markets: EU, UK, US, Singapore, Hong Kong, Japan, Australia, Mainland China, South Korea, and global standard-setters (IOSCO, FSB, G7, OECD, Council of Europe, ISO/IEC). Content is updated as of **11 December 2026**.
+95 developments across 10 markets: EU, UK, US, Singapore, Hong Kong, Japan, Australia, Mainland China, South Korea, and global standard-setters (IOSCO, FSB, G7, OECD, Council of Europe, ISO/IEC). Content is updated as of **1 January 2027**.
 
 Each item has a `confidence` rating:
 
@@ -52,7 +52,7 @@ Headlines live in [`src/data/news.json`](src/data/news.json), one object per sto
 | `subscription` | `true` if the outlet usually needs a subscription |
 | `markets` | Market codes the story is about, e.g. `["us"]`, or `[]` |
 
-The page is not a running archive: at each refresh, remove headlines dated before the 1st of the previous calendar month and add the new ones (for example, the 11 December 2026 refresh keeps 1 November onwards). Use publicly available, credible news outlets (wire services, major newspapers and broadcasters, established tech and legal press). `bun run test` validates every entry.
+The page is not a running archive: at each refresh, remove headlines dated before the 1st of the previous calendar month and add the new ones (for example, the 1 January 2027 refresh keeps 1 December 2026 onwards). Use publicly available, credible news outlets (wire services, major newspapers and broadcasters, established tech and legal press). `bun run test` validates every entry.
 
 Market profiles are in [`src/data/markets.ts`](src/data/markets.ts). Taxonomy labels and colours are in [`src/lib/taxonomy.ts`](src/lib/taxonomy.ts).
 
