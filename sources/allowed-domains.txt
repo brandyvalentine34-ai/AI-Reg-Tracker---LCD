@@ -64,6 +64,7 @@ legislation.gov.uk
 mas.gov.sg
 meti.go.jp
 msit.go.kr
+news.cn
 nfra.gov.cn
 nist.gov
 npc.gov.cn
@@ -81,6 +82,7 @@ sec.gov
 sfc.hk
 soumu.go.jp
 whitehouse.gov
+wiley.law
 www.21jingji.com
 www.ag.gov.au
 www.aiverifyfoundation.sg
@@ -135,6 +137,7 @@ www.legislation.gov.uk
 www.mas.gov.sg
 www.meti.go.jp
 www.msit.go.kr
+www.news.cn
 www.nfra.gov.cn
 www.nist.gov
 www.npc.gov.cn
@@ -151,4 +154,5 @@ www.sec.gov
 www.sfc.hk
 www.soumu.go.jp
 www.whitehouse.gov
+www.wiley.law
 www8.cao.go.jp

@@ -1,14 +1,14 @@
 # Primary-source access check
 
-_Generated 2026-12-11 12:29 UTC by `bun run check:sources`. Do not edit by hand; re-run the command instead._
+_Generated 2027-01-01 01:07 UTC by `bun run check:sources`. Do not edit by hand; re-run the command instead._
 
-**22 of 78 sites readable.** ⚠️ 3 allowed, but the site refuses automated access · ↪️ 5 allowed, but redirects to a host that is not allowed · ⏳ 3 allowed, but no response · ⛔ 45 not allowed
+**22 of 80 sites readable.** ⚠️ 4 allowed, but the site refuses automated access · ↪️ 5 allowed, but redirects to a host that is not allowed · ⏳ 2 allowed, but no response · ⛔ 47 not allowed
 
 ## Add to the environment's Allowed domains
 
 Cloud environment menu → **Edit** → **Network access** → **Allowed domains**. Keep **Allow package managers** ticked.
 
-**Needed to read sites that are blocked now (99):**
+**Needed to read sites that are blocked now (103):**
 
 ```
 21jingji.com
@@ -21,7 +21,6 @@ bis.org
 cac.gov.cn
 calcivilrights.ca.gov
 capitol.texas.gov
-cga.ct.gov
 coe.int
 commission.europa.eu
 committees.parliament.uk
@@ -42,7 +41,7 @@ eur-lex.europa.eu
 europarl.europa.eu
 federalregister.gov
 fsb.org
-fss.or.kr
+fsc.go.kr
 fstb.gov.hk
 ftc.gov
 gia.info.gov.hk
@@ -58,7 +57,9 @@ korea.kr
 leg.colorado.gov
 leginfo.legislature.ca.gov
 legislation.gov.au
+legislation.gov.uk
 meti.go.jp
+news.cn
 nfra.gov.cn
 npc.gov.cn
 oaic.gov.au
@@ -72,6 +73,7 @@ ppc.go.jp
 publications.parliament.uk
 soumu.go.jp
 unblock.federalregister.gov
+wiley.law
 www.21jingji.com
 www.ag.gov.au
 www.amac.org.cn
@@ -101,6 +103,7 @@ www.iosco.org
 www.iso.org
 www.korea.kr
 www.legislation.gov.au
+www.news.cn
 www.nfra.gov.cn
 www.npc.gov.cn
 www.oaic.gov.au
@@ -109,6 +112,7 @@ www.pbc.gov.cn
 www.pcpd.org.hk
 www.ppc.go.jp
 www.soumu.go.jp
+www.wiley.law
 www8.cao.go.jp
 ```
 
@@ -120,17 +124,17 @@ apra.gov.au
 asic.gov.au
 boj.or.jp
 cftc.gov
+cga.ct.gov
 coag.gov
 digitalpolicy.gov.hk
 fca.org.uk
 finra.org
 fsa.go.jp
-fsc.go.kr
+fss.or.kr
 hkma.gov.hk
 imda.gov.sg
 info.gov.hk
 law.go.kr
-legislation.gov.uk
 mas.gov.sg
 msit.go.kr
 nist.gov
@@ -173,7 +177,7 @@ The complete list of hosts is in [`allowed-domains.txt`](allowed-domains.txt).
 | Bank of England / PRA | ⛔ | `www.bankofengland.co.uk` not allowed; `bankofengland.co.uk` not allowed |
 | ICO | ↪️ | `ico.org.uk` not allowed; `www.ico.org.uk` → `ico.org.uk` not allowed |
 | GOV.UK (HM Treasury, DSIT) | ⛔ | `www.gov.uk` not allowed; `gov.uk` not allowed |
-| Legislation | ✅ | `www.legislation.gov.uk` ok; `legislation.gov.uk` not allowed |
+| Legislation | ⚠️ | `www.legislation.gov.uk` HTTP 503; `legislation.gov.uk` not allowed |
 | Parliament | ⛔ | `www.parliament.uk` not allowed; `parliament.uk` not allowed; `committees.parliament.uk` not allowed; `publications.parliament.uk` not allowed |
 
 ### United States
@@ -195,7 +199,8 @@ The complete list of hosts is in [`allowed-domains.txt`](allowed-domains.txt).
 | Colorado Attorney General | ✅ | `coag.gov` not allowed; `www.coag.gov` ok |
 | Texas Legislature | ↪️ | `capitol.texas.gov` not allowed; `www.capitol.texas.gov` → `capitol.texas.gov` not allowed |
 | Illinois General Assembly | ⛔ | `www.ilga.gov` not allowed; `ilga.gov` not allowed |
-| Connecticut General Assembly | ⏳ | `www.cga.ct.gov` no response; `cga.ct.gov` not allowed |
+| Connecticut General Assembly | ✅ | `www.cga.ct.gov` ok; `cga.ct.gov` not allowed |
+| wiley.law _(from tracker sources)_ | ⛔ | `wiley.law` not allowed; `www.wiley.law` not allowed |
 
 ### Singapore
 
@@ -254,13 +259,14 @@ The complete list of hosts is in [`allowed-domains.txt`](allowed-domains.txt).
 | NPC | ⛔ | `www.npc.gov.cn` not allowed; `npc.gov.cn` not allowed |
 | 21jingji.com _(from tracker sources)_ | ⛔ | `21jingji.com` not allowed; `www.21jingji.com` not allowed |
 | en.npc.gov.cn.cdurl.cn _(from tracker sources)_ | ⛔ | `en.npc.gov.cn.cdurl.cn` not allowed |
+| news.cn _(from tracker sources)_ | ⛔ | `news.cn` not allowed; `www.news.cn` not allowed |
 
 ### South Korea
 
 | Site | Status | Hosts |
 | --- | --- | --- |
-| FSC | ✅ | `www.fsc.go.kr` ok; `fsc.go.kr` not allowed |
-| FSS | ⏳ | `www.fss.or.kr` no response; `fss.or.kr` not allowed |
+| FSC | ⏳ | `www.fsc.go.kr` no response; `fsc.go.kr` not allowed |
+| FSS | ✅ | `www.fss.or.kr` ok; `fss.or.kr` not allowed |
 | MSIT | ✅ | `www.msit.go.kr` ok; `msit.go.kr` not allowed |
 | PIPC | ⏳ | `www.pipc.go.kr` no response; `pipc.go.kr` not allowed |
 | Korea Law Information Center | ✅ | `www.law.go.kr` ok; `law.go.kr` not allowed |
@@ -278,7 +284,7 @@ The complete list of hosts is in [`allowed-domains.txt`](allowed-domains.txt).
 | OECD.AI | ↪️ | `oecd.ai` not allowed; `www.oecd.ai` → `oecd.ai` not allowed |
 | Council of Europe | ⛔ | `www.coe.int` not allowed; `coe.int` not allowed |
 | ISO | ⛔ | `www.iso.org` not allowed; `iso.org` not allowed |
-| IMF | ⚠️ | `www.imf.org` HTTP 404; `imf.org` not allowed |
+| IMF | ⚠️ | `www.imf.org` HTTP 429; `imf.org` not allowed |
 
 ## Notes
 

@@ -1,213 +1,5 @@
 [
   {
-    "id": "nyt-outlets-sue-brave-content-scraping",
-    "category": "legal",
-    "title": "New York Times and other outlets sue web browser Brave over alleged content scraping",
-    "date": "2026-11-02",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/11/02/new-york-times-and-other-outlets-sue-web-browser-brave-over-alleged-content-scraping/",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "hollywood-backs-nyt-openai-copyright",
-    "category": "legal",
-    "title": "Hollywood backs NYT in AI copyright fight with OpenAI and Microsoft",
-    "date": "2026-11-03",
-    "publisher": "Axios",
-    "url": "https://www.axios.com/2026/11/03/hollywood-new-york-times-openai-microsoft",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "voters-rebuff-data-center-ballot-measures",
-    "category": "legal",
-    "title": "Voters rebuff data centers in every ballot measure except one during the 2026 midterms",
-    "date": "2026-11-04",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/11/04/data-center-ballot-measures-2026-midterm.html",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "openai-abu-dhabi-deals",
-    "category": "business",
-    "title": "OpenAI deepens Abu Dhabi foothold as Sam Altman inks deals spanning energy, government and investment",
-    "date": "2026-11-02",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/11/02/openai-abu-dhabi-ai-deals.html",
-    "subscription": false,
-    "markets": [
-      "global"
-    ]
-  },
-  {
-    "id": "fal-doubles-valuation-16b",
-    "category": "business",
-    "title": "AI inference startup Fal doubles its valuation to $16B as demand surges",
-    "date": "2026-11-03",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/11/03/ai-inference-startup-fal-doubles-its-valuation-to-16b-as-demand-surges/",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "meta-acquires-conductor",
-    "category": "business",
-    "title": "Meta acquires AI coding startup Conductor",
-    "date": "2026-11-04",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/11/04/meta-acquires-ai-coding-startup-conductor/",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "openai-data-center-nda-pledge",
-    "category": "business",
-    "title": "OpenAI pledges to halt NDAs in new data center policy proposal after election rebuke",
-    "date": "2026-11-05",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/11/05/openai-to-pay-for-data-center-power-after-election-shows-ai-concern.html",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "magnificent-7-loses-1-trillion-ai-selloff",
-    "category": "business",
-    "title": "Magnificent 7 loses $1 trillion. The most eye-popping stats from Thursday's tech stock plunge",
-    "date": "2026-11-05",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/11/05/stock-market-selloff-ai-fears.html",
-    "subscription": false,
-    "markets": [
-      "us",
-      "jp",
-      "kr"
-    ]
-  },
-  {
-    "id": "anthropic-warns-near-rsi-capability",
-    "category": "technology",
-    "title": "Anthropic warns that it's very close to RSI capability, aka self-building AI",
-    "date": "2026-11-02",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/11/02/anthropic-warns-that-its-very-close-to-rsi-capability-aka-self-building-ai/",
-    "subscription": false,
-    "markets": [
-      "global"
-    ]
-  },
-  {
-    "id": "binance-hack-fake-interviews-ai-tool",
-    "category": "technology",
-    "title": "Binance co-CEO Richard Teng says hackers used fake job interviews, AI tool to steal $6.3 billion in crypto",
-    "date": "2026-11-03",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/11/03/binance-co-ceo-teng-says-hackers-used-fake-job-interviews-to-steal-6point3-billion-in-crypto.html",
-    "subscription": false,
-    "markets": [
-      "global"
-    ]
-  },
-  {
-    "id": "google-schools-disable-ai-lose-search",
-    "category": "technology",
-    "title": "Google will let schools disable its AI tools, but not without sacrificing Search",
-    "date": "2026-11-03",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/11/03/google-will-let-schools-disable-its-ai-tools-but-not-without-sacrificing-search/",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "openai-gpt6-cyber-linux-flaws",
-    "category": "technology",
-    "title": "OpenAI's new cyber model found ways to attack nearly 1000 Linux flaws",
-    "date": "2026-11-05",
-    "publisher": "Axios",
-    "url": "https://www.axios.com/2026/11/05/openai-linux-cyber-model",
-    "subscription": false,
-    "markets": [
-      "global"
-    ]
-  },
-  {
-    "id": "moonshot-nvidia-chips-europe",
-    "category": "business",
-    "title": "China's Moonshot AI sought Nvidia chip access in Europe amid U.S. curbs",
-    "date": "2026-11-05",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/11/05/moonshot-ai-nvidia-chips-europe-china.html",
-    "subscription": false,
-    "markets": [
-      "cn"
-    ]
-  },
-  {
-    "id": "australia-ai-safety-regulator-openai-medicare-breach",
-    "category": "legal",
-    "title": "AI safety regulator to be set up after OpenAI breach of Medicare data portal",
-    "date": "2026-11-10",
-    "publisher": "ABC News (Australia)",
-    "url": "https://www.abc.net.au/news/2026-11-10/ai-safety-regulator-to-be-set-up-after-openai-breach/107370060",
-    "subscription": false,
-    "markets": [
-      "au"
-    ]
-  },
-  {
-    "id": "california-ag-sues-openai-hugging-face",
-    "category": "legal",
-    "title": "California sues OpenAI over Hugging Face, other AI model loss of control",
-    "date": "2026-11-16",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/11/16/openai-california-bonta-ai-lawsuit.html",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
-    "id": "us-chip-export-rule-remote-access-china",
-    "category": "legal",
-    "title": "US tightens AI chip export controls to deter Chinese companies from accessing compute remotely",
-    "date": "2026-11-16",
-    "publisher": "TechCrunch",
-    "url": "https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/",
-    "subscription": false,
-    "markets": [
-      "us",
-      "cn",
-      "sg"
-    ]
-  },
-  {
-    "id": "oregon-virginia-sue-spacex-grok-deepfakes",
-    "category": "legal",
-    "title": "SpaceX sued by Oregon and Virginia over AI deepfake porn, Grok safety claims",
-    "date": "2026-11-23",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/11/23/oregon-virginia-spacex-grok-deepfake-lawsuits.html",
-    "subscription": false,
-    "markets": [
-      "us"
-    ]
-  },
-  {
     "id": "eu-ai-act-nudification-ban-takes-effect",
     "category": "legal",
     "title": "EU ban on sexualised AI deepfake apps takes effect",
@@ -256,37 +48,112 @@
     ]
   },
   {
-    "id": "softbank-7-billion-loss-q2",
-    "category": "business",
-    "title": "SoftBank swings to $7 billion loss after U.S. data center hit and Intel share decline",
-    "date": "2026-11-10",
-    "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/11/10/softbank-2q-earnings-tech-selloff.html",
+    "id": "albanese-frontier-ai-model-access",
+    "category": "legal",
+    "title": "Albanese pushes for frontier AI model access in meeting with Anthropic, OpenAI, Google CEOs in Miami",
+    "date": "2026-12-14",
+    "publisher": "ABC News (Australia)",
+    "url": "https://www.abc.net.au/news/2026-12-14/albanese-meets-ai-ceos/107496640",
     "subscription": false,
     "markets": [
-      "jp"
+      "au"
     ]
   },
   {
-    "id": "nvidia-earnings-amid-huang-exit",
-    "category": "business",
-    "title": "Nvidia posts strong earnings amid Jensen Huang exit, reported SEC probe",
-    "date": "2026-11-17",
-    "publisher": "Axios",
-    "url": "https://www.axios.com/2026/11/17/nvidia-earnings-jensen-huang-colette-kress",
+    "id": "four-states-sue-ai-labs-safety",
+    "category": "legal",
+    "title": "Anthropic, OpenAI, Meta, SpaceX, Alphabet sued by four states over safety concerns",
+    "date": "2026-12-16",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "ai-oversight-bill-fda-like-agency",
+    "category": "legal",
+    "title": "AI oversight bill proposes an FDA-like regulatory agency for industry",
+    "date": "2026-12-16",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/16/ai-commission-greg-landsman.html",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "world-leaders-ai-warnings-global-regulation",
+    "category": "legal",
+    "title": "World leaders deliver dire AI warnings in push for global regulation",
+    "date": "2026-12-18",
+    "publisher": "ABC News (Australia)",
+    "url": "https://www.abc.net.au/news/2026-12-18/global-leaders-on-ai-regulation-g20-summit-warnings/107510384",
+    "subscription": false,
+    "markets": [
+      "global",
+      "au"
+    ]
+  },
+  {
+    "id": "house-passes-ai-export-control-bills",
+    "category": "legal",
+    "title": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
+    "date": "2026-12-21",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
     "subscription": false,
     "markets": [
       "us",
-      "global"
+      "cn"
     ]
   },
   {
-    "id": "anthropic-ipo-record-81-billion",
-    "category": "business",
-    "title": "Anthropic IPO raises over $81 billion in largest offering on record, topping SpaceX",
-    "date": "2026-11-18",
+    "id": "altman-proposes-federal-ai-agency",
+    "category": "legal",
+    "title": "Sam Altman proposes a new federal agency, says AI safety 'requires the attention of the federal government'",
+    "date": "2026-12-23",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "altman-regulator-europe-already-has-one",
+    "category": "legal",
+    "title": "Open AI boss Altman asks Washington for a regulator - Europe already has one",
+    "date": "2026-12-24",
+    "publisher": "Euronews",
+    "url": "https://www.euronews.com/2026/12/24/open-ai-boss-altman-asks-washington-for-a-regulator-europe-already-has-one",
+    "subscription": false,
+    "markets": [
+      "eu",
+      "us"
+    ]
+  },
+  {
+    "id": "trump-export-control-bill-without-signature",
+    "category": "legal",
+    "title": "Trump says he will let export control bill become law without his signature",
+    "date": "2026-12-27",
     "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+    "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+    "subscription": false,
+    "markets": [
+      "us",
+      "cn"
+    ]
+  },
+  {
+    "id": "house-ai-hearing-musk-amodei-altman-zuckerberg",
+    "category": "legal",
+    "title": "House calls Musk, Amodei, Altman and Zuckerberg to AI hearing",
+    "date": "2026-12-29",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
     "subscription": false,
     "markets": [
       "us"
@@ -342,40 +209,84 @@
     ]
   },
   {
-    "id": "anthropic-claude-fable-mythos-5-2",
-    "category": "technology",
-    "title": "Anthropic releases Claude Fable 5.2 and Claude Mythos 5.2 ahead of IPO",
-    "date": "2026-11-09",
+    "id": "irregular-ai-testing-raises-200m",
+    "category": "business",
+    "title": "AI testing startup linked to OpenAI, Anthropic rogue agent breaches raises $200 million",
+    "date": "2026-12-15",
     "publisher": "CNBC",
-    "url": "https://www.cnbc.com/2026/11/09/anthropic-claude-fable-5-2-mythos-5-2.html",
+    "url": "https://www.cnbc.com/2026/12/15/irregular-ai-funding-round.html",
+    "subscription": false,
+    "markets": []
+  },
+  {
+    "id": "oracle-pops-earnings-momentum",
+    "category": "business",
+    "title": "Oracle pops 10% as analysts applaud earnings momentum",
+    "date": "2026-12-15",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/15/oracle-stock-earnings.html",
     "subscription": false,
     "markets": [
-      "global"
+      "us"
     ]
   },
   {
-    "id": "openai-gpt-6-2-astra-sol",
-    "category": "technology",
-    "title": "Introducing GPT-6.2 Astra and Sol",
-    "date": "2026-11-17",
-    "publisher": "OpenAI",
-    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "id": "micron-beats-revenue-quadruples",
+    "category": "business",
+    "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+    "date": "2026-12-17",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
     "subscription": false,
     "markets": [
-      "global"
+      "us"
     ]
   },
   {
-    "id": "microsoft-cheaper-specialized-ai-models-ignite",
-    "category": "technology",
-    "title": "Microsoft aims to challenge OpenAI, Anthropic with cheaper, specialized AI models",
-    "date": "2026-11-17",
+    "id": "openai-retail-investors-ipo-job-posting",
+    "category": "business",
+    "title": "OpenAI eyes retail investors in new job posting ahead of expected IPO",
+    "date": "2026-12-17",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/17/openai-retail-investor-relations-job-ipo.html",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "sap-buys-pigment-3-billion",
+    "category": "business",
+    "title": "SAP agrees to buy Pigment for $3 billion",
+    "date": "2026-12-22",
     "publisher": "Axios",
-    "url": "https://www.axios.com/2026/11/17/microsoft-ai-models-openai-anthropic-ignite",
+    "url": "https://www.axios.com/2026/12/22/sap-pigment-erp",
     "subscription": false,
     "markets": [
-      "global"
+      "eu"
     ]
+  },
+  {
+    "id": "sk-hynix-10-billion-ai-investment",
+    "category": "business",
+    "title": "SK Hynix says it will invest $10 billion in AI, semiconductors",
+    "date": "2026-12-24",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/24/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors.html",
+    "subscription": false,
+    "markets": [
+      "kr"
+    ]
+  },
+  {
+    "id": "nearly-190-unicorns-2026",
+    "category": "business",
+    "title": "Nearly 190 new unicorns were minted in 2026 — here they are",
+    "date": "2026-12-31",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/31/nearly-190-new-unicorns-were-minted-in-2026-here-they-are/",
+    "subscription": false,
+    "markets": []
   },
   {
     "id": "amazon-ergo-open-weight-model",
@@ -411,6 +322,70 @@
     "subscription": false,
     "markets": [
       "global"
+    ]
+  },
+  {
+    "id": "openai-gpt-6-3-astra",
+    "category": "technology",
+    "title": "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
+    "date": "2026-12-11",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
+    "subscription": false,
+    "markets": []
+  },
+  {
+    "id": "google-gemini-helium",
+    "category": "technology",
+    "title": "Google launches Gemini Helium AI model that can cut coding costs",
+    "date": "2026-12-18",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
+    "subscription": false,
+    "markets": []
+  },
+  {
+    "id": "anthropic-new-sonnet-opus-3d-skills",
+    "category": "technology",
+    "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+    "date": "2026-12-21",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+    "subscription": false,
+    "markets": []
+  },
+  {
+    "id": "google-gemini-code-stolen-breach",
+    "category": "technology",
+    "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+    "date": "2026-12-29",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+    "subscription": false,
+    "markets": [
+      "us"
+    ]
+  },
+  {
+    "id": "claude-users-cancel-tracking-tool",
+    "category": "technology",
+    "title": "Claude users are canceling in fury over Anthropic's hidden tracking tool",
+    "date": "2026-12-29",
+    "publisher": "Axios",
+    "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+    "subscription": false,
+    "markets": []
+  },
+  {
+    "id": "nsa-warning-encryption-attacks-ai",
+    "category": "technology",
+    "title": "The NSA's latest warning suggests some encryption attacks may be within reach",
+    "date": "2026-12-31",
+    "publisher": "Axios",
+    "url": "https://www.axios.com/2026/12/31/nsa-cryptography-algorithms-ai-threats",
+    "subscription": false,
+    "markets": [
+      "us"
     ]
   }
 ]

@@ -462,8 +462,8 @@
     "status": "in_force",
     "datePublished": "2026-06-10",
     "effectiveDate": "2026-08-02",
-    "lastUpdated": "2026-12-02",
-    "latestUpdate": "The grace period for legacy generative AI systems ended on 2 December 2026. Providers of systems placed on the market before 2 August 2026 must now mark synthetic outputs in a machine-readable, detectable format under Art. 50(2), as newer systems have had to since 2 August 2026. The final Code of Practice (10 June 2026) and the Commission's Art. 50 guidelines (20 July 2026) remain the main compliance references.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "The Commission's Art. 50 transparency guidelines were published in the Official Journal on 12 Nov 2026 as Communication C/2026/6005. Sources say the substance is unchanged from the 20 July text. The guidelines reportedly say deployers cannot rely on the provider's machine-readable marking to meet their own duty to label deepfakes and AI-generated text. The grace period for legacy generative AI systems ended on 2 Dec 2026.",
     "impact": "medium",
     "applicability": "direct",
     "themes": [
@@ -513,6 +513,11 @@
       {
         "date": "2026-08-02",
         "label": "Art. 50 obligations apply",
+        "confirmed": true
+      },
+      {
+        "date": "2026-11-12",
+        "label": "Art. 50 guidelines published in the Official Journal (C/2026/6005)",
         "confirmed": true
       },
       {
@@ -689,8 +694,8 @@
     "status": "in_force",
     "datePublished": "2022-12-27",
     "effectiveDate": "2025-01-17",
-    "lastUpdated": "2026-07-31",
-    "latestUpdate": "On 31 July 2026 the ESAs' joint statement on ICT risks from frontier AI models (JC 2026 25) gave an update on DORA oversight of critical ICT third-party providers. Secondary summaries say frontier-AI risk is being built into the CTPP oversight examination methodology and the 2027 Oversight Plan (see eu-esas-esrb-frontier-ai-ict-risk). The first 19 CTPPs were designated on 18 November 2025, and no AI model provider is separately designated. No updated 2026 CTPP list had been found as of 11 December 2026.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "On 16 Dec 2026 the ESAs reportedly published their second annual list of critical ICT third-party providers under DORA Art. 31(9). It still names 19 CTPPs, including the major cloud providers, Bloomberg and LSEG Data and Risk, with changes only at legal-entity level. No AI model developer is reported as designated. These points come from secondary sources; no ESA press release could be read, because ESA sites are blocked here.",
     "impact": "high",
     "applicability": "direct",
     "themes": [
@@ -747,6 +752,11 @@
         "confirmed": true
       },
       {
+        "date": "2026-12-16",
+        "label": "ESAs publish second annual CTPP list (19 providers; reported)",
+        "confirmed": false
+      },
+      {
         "date": "2026-12-31",
         "label": "First full annual cycle of CTPP oversight completes",
         "confirmed": false
@@ -771,8 +781,8 @@
     "status": "guidance",
     "datePublished": "2024-12-17",
     "effectiveDate": "2024-12-17",
-    "lastUpdated": "2026-07-07",
-    "latestUpdate": "Opinion 28/2024 remains the EDPB's reference position. On 7 July 2026 the EDPB adopted draft Guidelines 02/2026 on anonymisation, which take a relative approach to identifiability following the CJEU's EDPS v SRB ruling, and draft Guidelines 03/2026 on web scraping for generative AI. Public consultation on both runs to 30 October 2026, and final versions are not expected before end-2026. Separately, the Council agreed its Digital Omnibus GDPR mandate on 21 October 2026 (see eu-digital-omnibus-gdpr-ai).",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "The EDPB's December 2026 plenary adopted opinions on criminal-offence data (Opinion 38/2026) and a European Data Protection Seal (Opinion 39/2026). No adoption of the final anonymisation (02/2026) or web-scraping for generative AI (03/2026) guidelines was reported. In November 2026 the EDPB chose automated decision-making in recruitment, including AI candidate screening, as its 2027 coordinated enforcement topic. This is from secondary sources.",
     "impact": "medium",
     "applicability": "indirect",
     "themes": [
@@ -819,8 +829,18 @@
         "confirmed": true
       },
       {
+        "date": "2026-11-30",
+        "label": "EDPB selects automated decision-making in recruitment for its 2027 Coordinated Enforcement Framework action (reported; date indicative)",
+        "confirmed": false
+      },
+      {
         "date": "2026-12-31",
-        "label": "Final anonymisation and web-scraping guidelines (indicative; not before end-2026)",
+        "label": "Final anonymisation and web-scraping guidelines expected by end-2026 (not adopted)",
+        "confirmed": false
+      },
+      {
+        "date": "2027-06-30",
+        "label": "Final anonymisation and web-scraping guidelines (not adopted by end-2026; date indicative)",
         "confirmed": false
       }
     ],
@@ -967,8 +987,8 @@
     "status": "guidance",
     "datePublished": "2024-04-22",
     "effectiveDate": null,
-    "lastUpdated": "2026-11-30",
-    "latestUpdate": "The FCA published a webpage on its approach to agentic AI on 24 November 2026, followed on 30 November by good practice and areas for improvement for personal AI agents (see uk-fca-agentic-ai-approach). Both repeat that firms and their senior managers stay responsible for AI they build, deploy or rely on, and neither creates new rules. On 1 December the FCA added links to both good practice publications on its main AI approach page. Separately, the fourth BoE/FCA AI survey, published on 26 October 2026, found that 86% of respondents use AI, up from 75% in 2024.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "On 19 Nov 2026 the FCA launched the AI Spotlight Observatory, an open platform of AI use cases from more than 200 organisations across 150 activity areas, built with CFTE and NayaOne. On 26 Nov it warned consumers to check firms before investing as AI-enabled scams rise. On 29 Dec it published research on consumers' willingness to let AI agents invest (see uk-fca-agentic-ai-approach). It has still made no AI-specific rules; firms and senior managers remain responsible under Consumer Duty and SM&CR.",
     "impact": "high",
     "applicability": "direct",
     "themes": [
@@ -1043,8 +1063,18 @@
         "confirmed": true
       },
       {
+        "date": "2026-11-19",
+        "label": "FCA launches AI Spotlight Observatory of AI use cases",
+        "confirmed": true
+      },
+      {
         "date": "2026-11-24",
         "label": "FCA publishes 'Our approach to agentic AI' webpage",
+        "confirmed": true
+      },
+      {
+        "date": "2026-11-26",
+        "label": "FCA warns consumers to check firms before investing as AI scams rise",
         "confirmed": true
       },
       {
@@ -1355,8 +1385,8 @@
     "status": "guidance",
     "datePublished": "2026-05-15",
     "effectiveDate": "2026-05-15",
-    "lastUpdated": "2026-11-26",
-    "latestUpdate": "On 19 November 2026 the Bank, PRA and FCA consulted on joint non-Handbook guidance on cyber risk and resilience management (PRA CP17/26, FCA GC26/9). It aligns with the NCSC Cyber Assessment Framework, closes on 26 February 2027 and is due in final form in H1 2027. Alongside it they published non-binding 'effective practices' on cyber risk relating to AI, which are not part of the consultation. The FPC's November 2026 Financial Stability Report (26 November) said growing frontier AI capabilities, especially AI agents and open-weight models, make cyber and operational risks a more prominent threat to financial stability, and pointed firms to the consultation.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "The Bank of England says its 2027 voluntary Cyber and Operational Resilience Stress Test (CORST) will use a frontier AI scenario. Testing with invited firms is planned for summer 2027, with thematic findings in Q4 2027. The Bank's new Systemic Resilience Council met for the first time on 2 Dec 2026 and published a statement on 9 Dec 2026. Its four workstreams include frontier AI risks and opportunities for cyber defence, and recovery of sterling rates markets including gilts. These points come from search results; bankofengland.co.uk could not be read directly. The joint cyber guidance consultation (CP17/26, GC26/9) closes on 26 Feb 2027.",
     "impact": "high",
     "applicability": "direct",
     "themes": [
@@ -1424,6 +1454,11 @@
         "confirmed": true
       },
       {
+        "date": "2026-12-09",
+        "label": "BoE Systemic Resilience Council statement after first meeting (workstreams include frontier AI cyber risks)",
+        "confirmed": true
+      },
+      {
         "date": "2027-02-26",
         "label": "Cyber guidance consultation closes",
         "confirmed": true
@@ -1431,6 +1466,16 @@
       {
         "date": "2027-06-30",
         "label": "Final cyber risk and resilience guidance expected (H1 2027)",
+        "confirmed": false
+      },
+      {
+        "date": "2027-07-01",
+        "label": "CORST 2027 frontier-AI scenario testing with invited firms (summer 2027; indicative)",
+        "confirmed": false
+      },
+      {
+        "date": "2027-12-31",
+        "label": "CORST 2027 thematic findings (Q4 2027; indicative)",
         "confirmed": false
       }
     ],
@@ -1514,8 +1559,8 @@
     "status": "in_force",
     "datePublished": "2025-06-19",
     "effectiveDate": "2026-02-05",
-    "lastUpdated": "2026-12-09",
-    "latestUpdate": "On 9 December 2026 the ICO published final guidance on automated decision-making that reflects the Data (Use and Access) Act changes (UK GDPR Arts. 22A-22D), and urged organisations to check whether they make solely automated significant decisions. Coverage says the guidance confirms that designing rules or thresholds in advance does not count as meaningful human involvement, and that extensive ADM should be preceded by a DPIA. The ICO plans to consult on a statutory AI and ADM code of practice in 2027, reportedly in spring.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "Alongside its final ADM guidance on 9 Dec 2026, the ICO published an 'AI and biometrics strategy update – December 2026'. It reports that ten foundation-model developers have made or committed to data-protection changes, which the ICO is monitoring. The statutory AI and ADM code of practice consultation is still planned for spring 2027.",
     "impact": "medium",
     "applicability": "direct",
     "themes": [
@@ -1571,6 +1616,11 @@
       {
         "date": "2026-12-09",
         "label": "ICO publishes final ADM guidance",
+        "confirmed": true
+      },
+      {
+        "date": "2026-12-09",
+        "label": "ICO AI and biometrics strategy update (December 2026)",
         "confirmed": true
       },
       {
@@ -1964,8 +2014,8 @@
     "status": "guidance",
     "datePublished": "2025-03-27",
     "effectiveDate": null,
-    "lastUpdated": "2026-12-03",
-    "latestUpdate": "The SEC held its roundtable on machine-understandable data in the age of SI on 9 Nov 2026, with remarks from Commissioner Uyeda, Chief Economist White and Chairman Atkins. Atkins said SI does not relieve issuers of responsibility for the accuracy of what they disclose and invited further engagement on 'potential next steps'; no rule proposal followed. On 3 Dec 2026 Chief Accountant Kurt Hohl issued a statement on responsible use of SI in financial reporting, reaffirming human accountability, audit-committee oversight and ICFR principles. On 10 Dec 2026 the SEC proposed adviser recordkeeping amendments that address SI-generated communications (tracked separately).",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "On 7 Dec 2026 Chief Accountant Kurt Hohl issued a further statement for the AICPA conference. It repeats that management stays accountable for SI used in financial reporting and controls, and flags accounting issues in structured financing of SI infrastructure and SI-related auditor-independence questions. Press reports from 23 Dec 2026 say a Corporation Finance comment letter on Anthropic's IPO registration asked for the full term 'super intelligence' rather than 'AI' or 'SI'. This follows a 28 Nov post by the President saying Chairman Atkins would make the term mandatory. No SEC rule or guidance on the terminology had been issued as of 1 Jan 2027. SEC press releases from 11 to 31 Dec 2026 announced no new AI-related enforcement action.",
     "impact": "low",
     "applicability": "monitor",
     "themes": [
@@ -2052,9 +2102,19 @@
         "confirmed": true
       },
       {
+        "date": "2026-12-07",
+        "label": "Chief Accountant statement for AICPA conference on SI in financial reporting, SI-infrastructure financing and auditor independence",
+        "confirmed": true
+      },
+      {
         "date": "2026-12-10",
         "label": "SEC proposes adviser recordkeeping amendments addressing SI-generated records (tracked as us-sec-adviser-recordkeeping-modernization)",
         "confirmed": true
+      },
+      {
+        "date": "2026-12-23",
+        "label": "Press reports of a Corp Fin comment letter asking Anthropic to use 'super intelligence' in its IPO prospectus (SEC declined to comment)",
+        "confirmed": false
       }
     ],
     "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2025-56",
@@ -2208,8 +2268,8 @@
     "status": "in_force",
     "datePublished": "2025-12-11",
     "effectiveDate": "2025-12-11",
-    "lastUpdated": "2026-11-22",
-    "latestUpdate": "After the midterms there has been no new federal AI executive order (whitehouse.gov presidential actions, 3 Nov-10 Dec 2026) and no preemption statute. The permitting law signed on 3 Dec 2026 (BAAJA) contains no AI preemption, only a data-centre ratepayer provision. On 22 Nov 2026 the bipartisan National Governors Association issued AI principles: a federal risk-based framework for frontier models, with states keeping authority to regulate AI use. As of 11 Dec 2026 no public OSTP 'super intelligence' definition proposal (due 28 Nov) and no final FTC AI-accuracy policy statement could be found. The FTC's consumer-protection probe of OpenAI, Anthropic and other AI labs (confirmed 30 Sep 2026) continues.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "No new federal AI executive order and no preemption statute followed in December 2026. On 11 Dec 2026 the President issued NSPM-19, 'Strengthening American Cybersecurity in the Era of Super Intelligence', building on EO 14409. It tells agencies to use SI tools to find and fix vulnerabilities and to limit regulatory consequences for good-faith voluntary incident reporting. On 22 Dec 2026 the White House Super Intelligence Force issued a memo on enforcing existing federal law against SI misconduct (tracked as us-si-force-enforcement-memo). No public OSTP 'super intelligence' definition proposal and no final FTC AI-accuracy policy statement could be found as of 1 Jan 2027.",
     "impact": "medium",
     "applicability": "monitor",
     "themes": [
@@ -2300,6 +2360,16 @@
         "date": "2026-11-28",
         "label": "OSTP proposal for a statutory 'super intelligence' definition due (60 days after EO 14434); public release not confirmed as of 11 Dec 2026",
         "confirmed": false
+      },
+      {
+        "date": "2026-12-11",
+        "label": "NSPM-19 'Strengthening American Cybersecurity in the Era of Super Intelligence'",
+        "confirmed": true
+      },
+      {
+        "date": "2026-12-22",
+        "label": "Super Intelligence Force memo on coordinating enforcement of federal law against SI misconduct",
+        "confirmed": true
       }
     ],
     "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2025/12/ensuring-a-national-policy-framework-for-artificial-intelligence/",
@@ -2316,8 +2386,8 @@
     "status": "guidance",
     "datePublished": "2023-01-26",
     "effectiveDate": null,
-    "lastUpdated": "2026-12-09",
-    "latestUpdate": "On 9 Dec 2026 NIST released a draft Super Intelligence Risk Management Framework (SI RMF 2.0), the first update to AI RMF 1.0, renamed under EO 14434. Comments are due 8 Feb 2027 and a webinar is set for 15 Dec 2026. The draft keeps the four core functions and 72 subcategories and is backward-compatible. It adds a focus on agentic and generative SI, closer alignment with the SI life cycle and clearer organisational roles. Publication of the initial public draft of the Cyber AI Profile (IR 8596) still could not be confirmed as of 11 Dec 2026.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "The draft SI RMF 2.0 (9 Dec 2026) remains open for comment until 8 Feb 2027. On 17 Dec 2026 NIST launched 'Guardians of Forensic Evidence', an effort to help forensic examiners tell deepfakes from real evidence, with a request for information on deepfake-detection practices. Publication of the initial public draft of the Cyber AI Profile (IR 8596) could not be confirmed by 31 Dec 2026.",
     "impact": "medium",
     "applicability": "monitor",
     "themes": [
@@ -2378,8 +2448,13 @@
         "confirmed": true
       },
       {
+        "date": "2026-12-17",
+        "label": "NIST launches 'Guardians of Forensic Evidence' deepfake-detection effort and RFI",
+        "confirmed": true
+      },
+      {
         "date": "2026-12-31",
-        "label": "Initial public draft of Cyber AI Profile expected in 2026 (not confirmed as of 11 Dec 2026)",
+        "label": "Initial public draft of Cyber AI Profile expected in 2026 (not found by 31 Dec 2026)",
         "confirmed": false
       },
       {
@@ -2399,11 +2474,11 @@
     "officialTitle": "Colorado SB 26-189, Concerning the Use of Automated Decision-Making Technology in Consequential Decisions (repealing and re-enacting SB 24-205, Colorado AI Act)",
     "regulator": "Colorado General Assembly / Colorado Attorney General",
     "instrumentType": "legislation",
-    "status": "adopted",
+    "status": "in_force",
     "datePublished": "2024-05-17",
     "effectiveDate": "2027-01-01",
-    "lastUpdated": "2026-11-19",
-    "latestUpdate": "On 19 Nov 2026 the Colorado Department of Law announced it had adopted the final ADMT Act / Chatbot Safety Act rules. On 20 Nov the AG's Office requested the formal Attorney General opinion required before the rules and opinion are filed with the Secretary of State; the rules become final 20 days after publication. A 9 Dec 2026 law-firm alert said filing was not yet complete. The AG has said it will use enforcement discretion while entities work toward compliance. SB 26-189's statutory obligations still take effect on 1 Jan 2027.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "SB 26-189's obligations took effect on 1 Jan 2027. The AG's Office filed the final ADMT Act and Chatbot Safety Act rules with the Secretary of State on 9 Dec 2026, reportedly for publication on 25 Dec, which would make them effective on 14 Jan 2027. In an 11 Dec 2026 letter the AG said the office would take no ADMT Act enforcement action for three months after the rules take effect (reported as until about 14 Apr 2027). The xAI challenge (D. Colo.) ended when xAI dismissed its suit on 18 Dec and DOJ dropped its claims on 23 Dec 2026. The rule dates and the grace period come from secondary sources and are not confirmed against the AG's page.",
     "impact": "medium",
     "applicability": "direct",
     "themes": [
@@ -2487,9 +2562,34 @@
         "confirmed": true
       },
       {
-        "date": "2027-01-01",
-        "label": "SB 26-189 obligations take effect (AG rules take effect 20 days after Secretary of State publication; date not yet confirmed)",
+        "date": "2026-12-09",
+        "label": "Final ADMT and Chatbot Safety Act rules filed with the Secretary of State",
         "confirmed": true
+      },
+      {
+        "date": "2026-12-11",
+        "label": "AG letter: no ADMT Act enforcement for three months after rules take effect (reported)",
+        "confirmed": false
+      },
+      {
+        "date": "2026-12-23",
+        "label": "Federal challenge (xAI, DOJ) voluntarily dismissed (reported)",
+        "confirmed": false
+      },
+      {
+        "date": "2027-01-01",
+        "label": "SB 26-189 obligations take effect",
+        "confirmed": true
+      },
+      {
+        "date": "2027-01-14",
+        "label": "AG rules take effect (20 days after reported 25 Dec publication; not confirmed)",
+        "confirmed": false
+      },
+      {
+        "date": "2027-04-14",
+        "label": "Reported end of AG enforcement grace period",
+        "confirmed": false
       }
     ],
     "sourceUrl": "https://leg.colorado.gov/bills/sb26-189",
@@ -2506,8 +2606,8 @@
     "status": "in_force",
     "datePublished": "2025-07-24",
     "effectiveDate": "2026-01-01",
-    "lastUpdated": "2026-11-06",
-    "latestUpdate": "ADMT obligations still apply from 1 Jan 2027. No change to the ADMT, risk-assessment or cyber-audit deadlines was found as of 11 December 2026. On 6 Nov 2026 the CPPA (CalPrivacy) Board voted 5-0 to start formal rulemaking on opt-out preference signal amendments. The package also makes technical clean-up changes to the ADMT opt-out and access sections (ss.7221-7222) and to some risk-assessment and cyber-audit sections (ss.7122, 7124, 7157), and CalPrivacy says it mostly clarifies existing duties. The notice of proposed rulemaking was reportedly published on 4 Dec 2026, with a 45-day comment period.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "The ADMT requirements (pre-use notice, opt-out and access for significant decisions) apply from 1 Jan 2027. CalPrivacy's December 2026 'What's new in the new year' materials confirm the date and show no delay. The browser opt-out preference signal requirement (AB 566) also starts on 1 Jan 2027. Written comments on the opt-out preference signal amendments, which include technical clean-ups to the ADMT sections, are due on 20 Jan 2027, with a public hearing that day. These dates come from search results; cppa.ca.gov could not be read directly.",
     "impact": "medium",
     "applicability": "direct",
     "themes": [
@@ -2570,6 +2670,11 @@
         "date": "2027-01-01",
         "label": "ADMT requirements apply",
         "confirmed": true
+      },
+      {
+        "date": "2027-01-20",
+        "label": "Comment deadline and public hearing on opt-out preference signal amendments (incl. ADMT clean-ups)",
+        "confirmed": false
       },
       {
         "date": "2027-12-31",
@@ -2710,8 +2815,8 @@
     "status": "in_force",
     "datePublished": "2024-08-09",
     "effectiveDate": "2026-01-01",
-    "lastUpdated": "2026-06-02",
-    "latestUpdate": "In force since 1 Jan 2026. IDHR published proposed notice rules (Subpart J) on 15 May 2026 but withdrew/postponed them on 2 Jun 2026. No refiling was identified as of 11 December 2026, so statutory duties apply without implementing rules.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "On 18 Dec 2026 IDHR re-proposed its AI-in-employment notice rules (56 Ill. Adm. Code 2520, Subpart J) in the Illinois Register, replacing the proposal withdrawn in June 2026. Employers would have to give plain-language notice, naming the product and vendor, before using AI in covered employment decisions, whether or not there is a discriminatory effect. Comments are due, and a public hearing is to be held, on 1 Feb 2027. This is based on law-firm alerts; it has not been checked against the Illinois Register.",
     "impact": "low",
     "applicability": "direct",
     "themes": [
@@ -2761,6 +2866,16 @@
         "date": "2026-06-02",
         "label": "IDHR withdraws/postpones proposed rules",
         "confirmed": true
+      },
+      {
+        "date": "2026-12-18",
+        "label": "IDHR re-proposes AI notice rules (Subpart J) in the Illinois Register (reported)",
+        "confirmed": false
+      },
+      {
+        "date": "2027-02-01",
+        "label": "Comment deadline and public hearing on re-proposed rules (reported)",
+        "confirmed": false
       }
     ],
     "sourceUrl": "https://www.ilga.gov/legislation/BillStatus.asp?DocNum=3773&GAID=17&DocTypeID=HB&SessionID=112",
@@ -3264,8 +3379,8 @@
     "status": "in_force",
     "datePublished": "2026-06-02",
     "effectiveDate": "2026-06-02",
-    "lastUpdated": "2026-11-02",
-    "latestUpdate": "At HK FinTech Week on 2 Nov 2026, SFC CEO Julia Leung said the SFC plans to set out a cybersecurity framework with baseline requirements for all licensed firms and enhanced requirements for firms with higher risk profiles, to strengthen resilience against AI-enabled threats. She restated the June circular's call to prioritise critical fixes. She cited recent PHP and web-tool vulnerabilities exploited at scale, after which some licensed corporations took websites offline or were disrupted through their vendors. No consultation paper or timetable has been issued.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "On 15 Dec 2026 the SFC issued a circular (reported as 26EC86) on protecting client information and reporting data breaches, noting that AI makes it easier to find vulnerabilities and extract data. Licensed corporations must report actual or suspected client-data breaches to the SFC immediately, notify affected clients promptly, and stay responsible for client data held by service providers. The SFC expects limits on access and bulk export, encryption, phishing-resistant MFA for remote or privileged access, timely patching and regular testing. Further cyber circulars followed on 21 Dec 2026. The SFC's planned cybersecurity framework has not yet been issued. This comes from search results; SFC circulars on apps.sfc.hk could not be read directly.",
     "impact": "medium",
     "applicability": "direct",
     "themes": [
@@ -3308,6 +3423,16 @@
         "date": "2026-11-02",
         "label": "SFC CEO announces plan for a cybersecurity framework (baseline for all LCs plus enhanced requirements for higher-risk firms)",
         "confirmed": true
+      },
+      {
+        "date": "2026-12-15",
+        "label": "SFC circular on client information protection and data-breach reporting (26EC86, reported)",
+        "confirmed": false
+      },
+      {
+        "date": "2026-12-21",
+        "label": "SFC issues further cyber circulars on online trading security, incident reporting and client virtual assets (reported)",
+        "confirmed": false
       }
     ],
     "sourceUrl": "https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/intermediaries/supervision/doc?refNo=26EC32",
@@ -3324,8 +3449,8 @@
     "status": "guidance",
     "datePublished": "2026-03-05",
     "effectiveDate": null,
-    "lastUpdated": "2026-08-27",
-    "latestUpdate": "On 27 Aug 2026 the regulators announced the first cohort: 36 use cases from 30 financial institutions and 27 technology partners, selected from nearly 100 proposals and focused on agentic AI. Participants include at least one asset manager (China Asset Management (Hong Kong)).",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "On 30 Dec 2026 the HKMA-convened Joint Task Force on AI-driven Cyber Risks published a Practice Guide for Addressing A.I.-driven Cyber Risks (six themes, templates and more than 20 scenarios) and a Catalogue on A.I. Cyber Defence Use Cases (12 case studies). The most promising defence use cases, such as automated patching, will be considered for a new cyber track of GenA.I. Sandbox++ in 2027. The HKMA also said a Cyber Resilience Testing Framework will launch in the coming months.",
     "impact": "low",
     "applicability": "monitor",
     "themes": [
@@ -3370,6 +3495,16 @@
         "date": "2026-08-27",
         "label": "First cohort (36 use cases, 30 FIs) announced",
         "confirmed": true
+      },
+      {
+        "date": "2026-12-30",
+        "label": "Joint Task Force on AI-driven Cyber Risks publishes practice guide and AI cyber-defence use-case catalogue; Sandbox++ cyber track planned",
+        "confirmed": true
+      },
+      {
+        "date": "2027-12-31",
+        "label": "GenA.I. Sandbox++ cyber track testing (2027; month not set)",
+        "confirmed": false
       }
     ],
     "sourceUrl": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/08/20260827-3/",
@@ -3529,8 +3664,8 @@
     "status": "guidance",
     "datePublished": "2025-03-04",
     "effectiveDate": null,
-    "lastUpdated": "2026-11-24",
-    "latestUpdate": "On 24 Nov 2026 the FSA held the first meeting of a new Study Group on the Facilitation of Sound Utilization of AI, etc. (provisional translation). The secretariat paper says the group will cover: how financial institutions use AI, including AI agents; effects on financial stability and inclusion, such as herding from common models or AI agents; technical ways to verify an AI agent's identity and delegated authority, such as verifiable credentials; quantum risk to blockchain; and liability when an AI agent errs or exceeds its authority. The FSA plans an 'AI Discussion Paper 2.0' (provisional name) around summer 2027 that is expected to set out supervisory guidance on sound AI use by financial institutions. Version 1.1 (3 Mar 2026) remains current.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "On 16 Dec 2026 the FSA AI study group held its second meeting, on transactions between financial institutions and customers carried out through AI agents. The secretariat paper proposes a 'Know Your Agent' approach built on KYC: identify the agent, confirm its delegated authority, fix who is responsible and monitor it continuously. It looks at credential and agent-payment protocols as technical options. It asks whether customer approval should be needed for each transaction or can be given in advance. It also raises liability and contract-validity questions when an agent errs or exceeds its authority, and quantum risk to blockchain cryptography. 'AI Discussion Paper 2.0' is still planned for around summer 2027.",
     "impact": "medium",
     "applicability": "monitor",
     "themes": [
@@ -3581,6 +3716,11 @@
         "confirmed": true
       },
       {
+        "date": "2026-12-16",
+        "label": "Second study group meeting: 'Know Your Agent', delegated authority and liability for AI-agent transactions",
+        "confirmed": true
+      },
+      {
         "date": "2027-07-31",
         "label": "'AI Discussion Paper 2.0' (provisional name) with supervisory guidance on sound AI use planned for around summer 2027 (indicative)",
         "confirmed": false
@@ -3600,8 +3740,8 @@
     "status": "in_force",
     "datePublished": "2025-05-28",
     "effectiveDate": "2025-06-04",
-    "lastUpdated": "2026-07-14",
-    "latestUpdate": "On 14 Jul 2026 the Cabinet adopted a revised AI Basic Plan (Phase II), agreed by the AI Strategic Headquarters on 10 Jul. It prioritises vertical AI (support in 19 strategic fields) and physical AI. It sharply strengthens defences against AI-enabled cyberattacks after frontier-model vulnerability-discovery concerns, including expanding the Japan AI Safety Institute. It also commits to ongoing review of the legal framework; one press report says this could include penalties for businesses that refuse to cooperate with AI-misuse investigations. There are still no new binding business obligations. No further revision or AI Strategic Headquarters decision was found as of 11 December 2026.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "The government is consulting on adding binding duties to the AI Promotion Act. A draft report by the AI Strategy Expert Panel's working group on the institutional framework proposes three duties for providers of high-performance AI services used in Japan, including foreign providers: safety measures against cyberattack, CBRNE misuse and serious accidents; reporting of serious incidents; and answering government requests for reports. Enforcement would be by recommendation, then order, with penalties only for breaching orders or reporting duties. Public comment runs from 18 Dec 2026 to 17 Jan 2027, and a bill is reportedly aimed at the 2027 ordinary Diet session. On 25 Dec 2026 the AI Strategic Headquarters (6th meeting, held in writing) also decided an AX vision with sector strategies and a roadmap. This comes from search results; Cabinet Office sites could not be read directly.",
     "impact": "low",
     "applicability": "indirect",
     "themes": [
@@ -3655,6 +3795,26 @@
         "date": "2026-07-14",
         "label": "Cabinet adopts revised AI Basic Plan (Phase II)",
         "confirmed": true
+      },
+      {
+        "date": "2026-12-18",
+        "label": "Public comment opens on working-group draft report proposing binding duties for high-performance AI providers",
+        "confirmed": true
+      },
+      {
+        "date": "2026-12-25",
+        "label": "AI Strategic Headquarters (6th meeting, in writing) decides AX vision, sector strategies and roadmap",
+        "confirmed": true
+      },
+      {
+        "date": "2027-01-17",
+        "label": "Public comment on draft report closes",
+        "confirmed": true
+      },
+      {
+        "date": "2027-06-30",
+        "label": "AI Promotion Act amendment bill reportedly targeted for the 2027 ordinary Diet session (indicative)",
+        "confirmed": false
       }
     ],
     "sourceUrl": "https://www8.cao.go.jp/cstp/ai/ai_act/ai_act.html",
@@ -3817,8 +3977,8 @@
     "status": "guidance",
     "datePublished": "2024-10-29",
     "effectiveDate": null,
-    "lastUpdated": "2026-11-18",
-    "latestUpdate": "On 18 Nov 2026 ASIC listed 'consumer harm arising from poorly implemented technologies, including AI and automated systems' among its 2027 enforcement priorities, alongside misconduct in private credit and managed investment schemes. It will focus on serious failures in firms' use of AI and other technology, including systems that produce misleading information, make inappropriate decisions or stop customers getting effective help. Chair Sarah Court said AI, automated decision-making and chatbots 'do not alter a firm's legal obligations' and stressed access to human review in complaints, scams, claims and hardship. Missed in earlier refreshes: on 27 Aug 2026 ASIC and APRA published an information paper, 'Resilience at Frontier AI Speed', with a preparedness checklist for boards and executives.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "In a December 2026 news item, 'Cyber preparedness and resilience', ASIC warned that cyber risk is escalating, driven by rapid advances in AI. It urged financial services firms and their boards to act now, restrict non-essential systems over the holidays and strengthen monitoring. It said cyber resilience is a core responsibility of licensees and boards. As a precaution on ASD advice, ASIC suspended its own registers and portals from 23 Dec 2026 to 4 Jan 2027. Its 2027 enforcement priorities (18 Nov 2026) still include consumer harm from poorly implemented AI and automated systems.",
     "impact": "medium",
     "applicability": "direct",
     "themes": [
@@ -3879,6 +4039,16 @@
       {
         "date": "2026-11-18",
         "label": "ASIC 2027 enforcement priorities include consumer harm from poorly implemented technologies, including AI and automated systems",
+        "confirmed": true
+      },
+      {
+        "date": "2026-12-22",
+        "label": "ASIC 'Cyber preparedness and resilience' warning on AI-driven cyber risk (date indicative)",
+        "confirmed": false
+      },
+      {
+        "date": "2027-01-04",
+        "label": "ASIC services resume after precautionary holiday suspension",
         "confirmed": true
       }
     ],
@@ -4454,8 +4624,8 @@
     "status": "in_force",
     "datePublished": "2025-10-28",
     "effectiveDate": "2026-01-01",
-    "lastUpdated": "2026-11-03",
-    "latestUpdate": "At a 3 Nov 2026 press conference on the 15th Five-Year Plan, the NDRC (Wang Ruomeng, High-Tech Development Department) said China will speed up foundational, comprehensive AI legislation. It will also improve laws on common inputs (data, computing power, algorithms) and key application scenarios, and build safety standards and ethical norms covering the whole AI life cycle. Some foreign reports described this as rules already in force, which is wrong. No draft comprehensive AI law has been published, and the NPC Standing Committee's 2026 plan still lists AI legislation as a preparatory item.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "On 28 Dec 2026 the State Council's draft Artificial Intelligence Law had its first reading at the NPC Standing Committee, moving China's comprehensive AI legislation from planning to drafting (tracked as cn-draft-ai-law). The Cybersecurity Law's AI clause remains the current statutory anchor.",
     "impact": "medium",
     "applicability": "indirect",
     "themes": [
@@ -4518,9 +4688,9 @@
         "confirmed": true
       },
       {
-        "date": "2027-12-31",
-        "label": "Possible publication of draft comprehensive AI law (indicative, not scheduled)",
-        "confirmed": false
+        "date": "2026-12-28",
+        "label": "Draft AI Law submitted to NPC Standing Committee for first reading (tracked as cn-draft-ai-law)",
+        "confirmed": true
       }
     ],
     "sourceUrl": "http://en.npc.gov.cn.cdurl.cn/2025-10/29/c_1136120.htm",
@@ -4626,8 +4796,8 @@
     "status": "guidance",
     "datePublished": "2026-06-18",
     "effectiveDate": "2026-06-22",
-    "lastUpdated": "2026-12-01",
-    "latestUpdate": "On 1 Dec 2026 the FSC presented a public-private financial-sector AX (AI transformation) plan, tracked separately as kr-fsc-financial-sector-ax-plan. It commits to AI conduct norms at the customer interface (how Financial Consumer Protection Act principles apply to AI), a framework for AI authority and liability, and a new AI risk-management and supervisory system (for example model safety evaluation and validation, continuous monitoring and incident manuals). It also promises guidelines on protecting personal credit information across the AI lifecycle. A public-private AX Task Force chaired by the FSC Vice Chair starts in December 2026, with sub-groups on regulatory reform, AI conduct norms and standards, AI risk management, AI security and a themed sandbox. The revised AI Guidelines (in effect since 22 Jun 2026) and the FSS AI RMF are unchanged for now.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "The public-private Financial Sector AX Task Force started work with its first meeting on 30 Dec 2026 (see kr-fsc-financial-sector-ax-plan). It agreed a phased AI-agent sandbox pilot from Q1 2027, with identity, authority and user-approval checks and standardised logging. The revised AI Guidelines (in effect since 22 Jun 2026) and the FSS AI RMF are unchanged for now.",
     "impact": "high",
     "applicability": "direct",
     "themes": [
@@ -4697,9 +4867,9 @@
         "confirmed": true
       },
       {
-        "date": "2026-12-31",
-        "label": "Public-private Financial Sector AX Task Force (5 sub-groups incl. AI conduct norms/standards and AI risk management) begins operating in December 2026",
-        "confirmed": false
+        "date": "2026-12-30",
+        "label": "Financial Sector AX Task Force holds first meeting",
+        "confirmed": true
       },
       {
         "date": "2027-01-01",
@@ -4824,8 +4994,8 @@
     "status": "guidance",
     "datePublished": "2025-08-06",
     "effectiveDate": null,
-    "lastUpdated": "2026-11-23",
-    "latestUpdate": "The August 2025 guidelines have not been revised, but the binding framework around them has moved. A PIPA amendment creating a special rule that lets lawfully collected personal data be used for AI development with PIPC approval was promulgated on 8 Sep 2026 and takes effect on 9 Mar 2027. On 23 Nov 2026 the PIPC pre-announced the Enforcement Decree amendment with the detailed criteria (comments to 4 Jan 2027); see kr-pipa-ai-development-special-rule. In April 2026 the PIPC revised its privacy-policy drafting guidelines to cover disclosure of AI training on user inputs and opt-out methods, and in May 2026 it issued a privacy guide for generative AI users. On 7 Dec 2026 the PIPC Chair said guidance on personal data processing by agentic AI is due around the end of 2026; reports differ on the exact timing.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "On 28 Dec 2026 the PIPC issued a guide on personal data processing for agentic AI and revised its AI Privacy Risk Management Model to cover agentic AI. The guide interprets existing law and adds no new duties. Operators stay accountable however autonomous the agent is. Agents should get minimum privileges and data, execution logs should be kept, and high-impact or irreversible actions need prior human approval. Switching memory off does not meet a deletion request: source data, summaries, indexes and caches must be erased. The guide also applies to foreign providers serving Korean users. This comes from search results; PIPC sites could not be read directly.",
     "impact": "medium",
     "applicability": "indirect",
     "themes": [
@@ -4878,9 +5048,9 @@
         "confirmed": true
       },
       {
-        "date": "2026-12-31",
-        "label": "PIPC guidance on personal data processing by agentic AI expected (indicative; 'end of 2026')",
-        "confirmed": false
+        "date": "2026-12-28",
+        "label": "PIPC issues agentic AI personal data processing guide and revised AI Privacy Risk Management Model",
+        "confirmed": true
       }
     ],
     "sourceUrl": "https://www.pipc.go.kr/eng/",
@@ -6231,8 +6401,8 @@
     "status": "proposed",
     "datePublished": "2026-12-01",
     "effectiveDate": null,
-    "lastUpdated": "2026-12-01",
-    "latestUpdate": "The FSC presented the plan on 1 Dec 2026. It said a public-private Financial Sector AX Task Force, chaired by the FSC Vice Chair with five sub-groups, will start in December 2026 and announce results by topic in stages. An MOU between the Korea Financial Telecommunications and Clearings Institute and financial firms on AI-agent payments, the plan's first pilot, was signed the same day.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "On 30 Dec 2026 the public-private Financial Sector AX Task Force held its first meeting, chaired by FSC Vice Chairman Shin Jinchang. The FSC chose a phased pilot over an upfront rule overhaul. From Q1 2027 a regulatory sandbox will pilot low-risk AI-agent services: transfers between a user's own accounts, changes to payment schedules, and capped commerce payments. Phase 2 would add transfers to third parties and the recommendation of, and subscription to, low-risk products such as time deposits and travel insurance. Before an agent executes anything, its identity, the scope of its authority and the user's final approval must be verified. Agents must offer several alternatives with key reasons when recommending, and their actions and reasoning must be logged in a standard format. A KFTC AI-agent payment protocol proof of concept with 16 firms runs to February 2027.",
     "impact": "medium",
     "applicability": "monitor",
     "themes": [
@@ -6282,9 +6452,19 @@
         "confirmed": true
       },
       {
-        "date": "2026-12-31",
-        "label": "Public-private Financial Sector AX Task Force begins operating (December 2026; exact date not set)",
-        "confirmed": false
+        "date": "2026-12-30",
+        "label": "AX Task Force first meeting: phased AI-agent sandbox pilot, identity/authority/approval checks and logging standards",
+        "confirmed": true
+      },
+      {
+        "date": "2027-02-28",
+        "label": "KFTC AI-agent payment protocol proof of concept with 16 firms concludes (February 2027)",
+        "confirmed": true
+      },
+      {
+        "date": "2027-03-31",
+        "label": "Regulatory sandbox pilot of low-risk AI-agent services begins (Q1 2027)",
+        "confirmed": true
       }
     ],
     "sourceUrl": "https://www.fsc.go.kr/no010101/88286",
@@ -6301,8 +6481,8 @@
     "status": "guidance",
     "datePublished": "2026-11-24",
     "effectiveDate": null,
-    "lastUpdated": "2026-12-04",
-    "latestUpdate": "On 4 December 2026 the FCA added details of a planned agentic payments policy sprint to its agentic AI webpage, which it says it will update regularly. The webpage first appeared on 24 November, setting out expectations for regulated firms and for technology providers. Good practice examples for personal AI agents followed on 30 November.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "On 29 Dec 2026 the FCA published consumer research alongside the press release 'FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf'. 12% of UK adults would let a personal AI agent invest £100 without approving each trade, and 32% would expect no protection if an agent's investment lost money. The FCA pointed consumers to its 'Using personal AI agents' page and repeated its expectations of firms. It made no new rules. The agentic AI webpage was last updated on 4 Dec 2026.",
     "impact": "medium",
     "applicability": "direct",
     "themes": [
@@ -6364,6 +6544,11 @@
       {
         "date": "2026-12-04",
         "label": "Webpage updated with planned agentic payments policy sprint",
+        "confirmed": true
+      },
+      {
+        "date": "2026-12-29",
+        "label": "FCA consumer research and warning on letting AI agents invest (1 in 8 comfortable)",
         "confirmed": true
       }
     ],
@@ -6454,8 +6639,8 @@
     "status": "proposed",
     "datePublished": "2026-12-10",
     "effectiveDate": null,
-    "lastUpdated": "2026-12-10",
-    "latestUpdate": "On 10 Dec 2026 the SEC proposed amendments to Advisers Act Rule 204-2 and a conditional off-channel communications safe harbor. Comments are due 60 days after Federal Register publication, which had not happened as of 11 Dec 2026.",
+    "lastUpdated": "2027-01-01",
+    "latestUpdate": "The proposal (File No. S7-2026-42; Rel. 34-107098, IA-7044) was published in the Federal Register on 14 Dec 2026. The SEC's rulemaking page gives a comment deadline of 12 Feb 2027. It proposes a one-year compliance period after any final amendments are published.",
     "impact": "high",
     "applicability": "direct",
     "themes": [
@@ -6497,10 +6682,459 @@
         "date": "2026-12-10",
         "label": "SEC proposes adviser recordkeeping modernisation and off-channel communications safe harbor (Rel. 34-107098; IA-7044)",
         "confirmed": true
+      },
+      {
+        "date": "2026-12-14",
+        "label": "Proposal published in the Federal Register",
+        "confirmed": true
+      },
+      {
+        "date": "2027-02-12",
+        "label": "Comment deadline",
+        "confirmed": true
       }
     ],
     "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel",
     "sourceLabel": "SEC.gov",
     "confidence": "high"
+  },
+  {
+    "id": "us-si-force-enforcement-memo",
+    "market": "us",
+    "title": "White House SI Force memo: enforce existing law against SI misconduct, incl. 'SI washing'",
+    "officialTitle": "Super Intelligence Force memorandum to the heads of executive departments and agencies: Coordinating the Enforcement of Federal Law to Protect America and the American People",
+    "regulator": "White House (Super Intelligence Force)",
+    "instrumentType": "statement",
+    "status": "guidance",
+    "datePublished": "2026-12-22",
+    "effectiveDate": null,
+    "latestUpdate": "On 22 Dec 2026 the White House Super Intelligence Force, established under EO 14409, told federal agencies to use their existing criminal, civil and regulatory powers against unlawful conduct involving super intelligence (SI). It names the SEC, with DOJ and Treasury, as a lead agency for fraud and financial crime, including misleading statements about a company's use of SI.",
+    "impact": "medium",
+    "applicability": "indirect",
+    "themes": [
+      "disclosure_marketing",
+      "conduct",
+      "governance",
+      "cyber_resilience"
+    ],
+    "summary": "The memorandum creates no new obligations. It directs agencies to apply existing law to SI, and to consider modernising existing regulations or adopting additional ones. It states that both developers and users of SI remain responsible for unlawful conduct, including conduct carried out through agentic SI systems. Under fraud and financial crime it refers expressly to 'SI washing' that misleads investors or manipulates capital markets, and cites Rule 10b-5 and the commodities-fraud statutes. The PDF is undated; the 22 Dec 2026 date is from press coverage.",
+    "buySideImpact": "This is an executive-branch signal that the SEC and CFTC should keep pursuing AI-washing and SI-related fraud. Advisers and funds should expect continued scrutiny of AI claims in marketing, filings and investor communications, and of controls over agentic tools used in trading or client interactions. Responsibility stays with the firm using the SI, not only the vendor.",
+    "keyRequirements": [
+      "No new obligations; agencies to enforce existing criminal, civil and regulatory law against SI misconduct",
+      "Developers and users of SI both remain responsible for unlawful conduct, including through agentic SI systems",
+      "SEC, DOJ and Treasury named as leads for fraud and financial crime, including misleading statements about a company's use of SI ('SI washing')",
+      "Agencies to consider modernising existing regulations or adopting additional ones"
+    ],
+    "actions": [
+      {
+        "text": "Re-check AI/SI claims in marketing materials, Form ADV, fund documents and pitch books for substantiation",
+        "owner": "Compliance"
+      },
+      {
+        "text": "Confirm that accountability for agentic AI tools used in trading and client servicing is assigned to named owners",
+        "owner": "Risk"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026-06-02",
+        "label": "EO 14409 establishes the framework for the Super Intelligence Force",
+        "confirmed": true
+      },
+      {
+        "date": "2026-12-22",
+        "label": "SI Force memo on coordinating enforcement of federal law against SI misconduct",
+        "confirmed": true
+      }
+    ],
+    "sourceUrl": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+    "sourceLabel": "WhiteHouse.gov",
+    "confidence": "medium",
+    "lastUpdated": "2027-01-01"
+  },
+  {
+    "id": "us-ny-raise-act",
+    "market": "us",
+    "title": "New York RAISE Act for frontier AI developers in force (1 Jan 2027)",
+    "officialTitle": "New York Responsible AI Safety and Education (RAISE) Act, as amended by chapter amendment",
+    "regulator": "New York State (DFS office administering the Act; Attorney General enforces)",
+    "instrumentType": "legislation",
+    "status": "in_force",
+    "datePublished": "2026-03-27",
+    "effectiveDate": "2027-01-01",
+    "latestUpdate": "The RAISE Act took effect on 1 Jan 2027. From that date large frontier-model developers must register and report critical safety incidents. The Act applies to developers, not to firms that only use AI models.",
+    "impact": "low",
+    "applicability": "monitor",
+    "themes": [
+      "third_party",
+      "governance"
+    ],
+    "summary": "The RAISE Act requires large developers of frontier AI models to publish safety frameworks, register, and report critical safety incidents. A new office within the Department of Financial Services administers it, and the Attorney General enforces it. Secondary sources report penalties of up to $1m for a first violation and $3m for later ones. The chapter amendment finalising the law was signed on 27 Mar 2026. These details come from law-firm summaries and have not been checked against the statute text.",
+    "buySideImpact": "Asset managers are not directly covered unless they develop frontier models. The Act may produce more safety and incident information from AI vendors, which can feed third-party due diligence. Because a DFS office administers it, it is also a sign of New York's wider approach to AI oversight.",
+    "keyRequirements": [
+      "Large frontier developers to publish safety and security frameworks",
+      "Registration of covered developers and reporting of critical safety incidents from 1 Jan 2027",
+      "Administered by a DFS office; enforced by the Attorney General (reported penalties up to $1m first violation, $3m subsequent)"
+    ],
+    "actions": [
+      {
+        "text": "Ask frontier-model vendors whether they are covered by the RAISE Act and how incident reports will be shared with clients",
+        "owner": "Technology"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2025-12-19",
+        "label": "Governor signs RAISE Act",
+        "confirmed": true
+      },
+      {
+        "date": "2026-03-27",
+        "label": "Chapter amendment signed",
+        "confirmed": false
+      },
+      {
+        "date": "2027-01-01",
+        "label": "Act takes effect; registration and incident reporting begin",
+        "confirmed": true
+      }
+    ],
+    "sourceUrl": "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027",
+    "sourceLabel": "Wiley Rein LLP (secondary)",
+    "confidence": "low",
+    "lastUpdated": "2027-01-01"
+  },
+  {
+    "id": "uk-cma-meta-whatsapp-ai-agents",
+    "market": "uk",
+    "title": "CMA investigation and interim measures on Meta's treatment of rival AI agents on WhatsApp",
+    "officialTitle": "Suspected abuse of a dominant position by Meta in relation to its treatment of third-party AI assistants and agents on its WhatsApp platform in the UK",
+    "regulator": "Competition and Markets Authority (CMA)",
+    "instrumentType": "enforcement",
+    "status": "guidance",
+    "datePublished": "2026-12-09",
+    "effectiveDate": "2026-12-14",
+    "latestUpdate": "The CMA opened an investigation on 9 Dec 2026 and imposed interim measures on 14 Dec 2026. Meta must keep rival AI assistants and agents available on WhatsApp for UK users, on terms no less favourable than those in place on 8 Dec 2026, while the investigation continues.",
+    "impact": "low",
+    "applicability": "monitor",
+    "themes": [
+      "conduct",
+      "third_party",
+      "genai"
+    ],
+    "summary": "The CMA is investigating whether Meta abused a dominant position by restricting third-party AI assistants and agents on WhatsApp in the UK. Its interim measures bar Meta from removing rival agents or taking punitive or retaliatory action against them while the case runs. The order does not prejudge the outcome. No next milestone has been announced.",
+    "buySideImpact": "This places no obligations on asset managers. It matters for firms that use, or plan to use, messaging platforms and third-party AI agents to reach clients. It also shows UK competition law being applied to access to AI agents, a theme that overlaps with FCA work on agentic finance.",
+    "keyRequirements": [
+      "Meta to keep rival AI assistants/agents available on WhatsApp for UK users on terms no less favourable than at 8 Dec 2026",
+      "No punitive or retaliatory measures against rival AI agents while the investigation continues"
+    ],
+    "actions": [
+      {
+        "text": "Note the case in any assessment of messaging-platform or AI-agent channels for client communications",
+        "owner": "Distribution"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026-12-09",
+        "label": "CMA opens investigation",
+        "confirmed": true
+      },
+      {
+        "date": "2026-12-14",
+        "label": "CMA imposes interim measures on Meta",
+        "confirmed": true
+      }
+    ],
+    "sourceUrl": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk",
+    "sourceLabel": "GOV.UK (CMA case page)",
+    "confidence": "medium",
+    "lastUpdated": "2027-01-01"
+  },
+  {
+    "id": "uk-bis-committee-frontier-ai-report",
+    "market": "uk",
+    "title": "Commons BIS Committee calls for statutory frontier-AI regulator ('Guardrails for growth')",
+    "officialTitle": "House of Commons Business, Innovation, Science and Trade Committee: Guardrails for growth: AI safety and security (HC 689, Session 2026–27)",
+    "regulator": "House of Commons Business and Trade / BIS Committee; UK Government",
+    "instrumentType": "report",
+    "status": "proposed",
+    "datePublished": "2026-11-18",
+    "effectiveDate": null,
+    "latestUpdate": "The Committee's 18 Nov 2026 report found that the AI Security Institute depends on voluntary access to frontier models and that no UK authority can impose safeguards or withdraw unsafe services. It calls for a statutory frontier-AI regulator. The government's response is due about two months after publication. No frontier AI bill has been introduced.",
+    "impact": "low",
+    "applicability": "monitor",
+    "themes": [
+      "governance",
+      "genai"
+    ],
+    "summary": "The report finds gaps in UK oversight of frontier AI: access to models is voluntary, there is no standard framework for reporting frontier-AI incidents, and no authority can pause training, delay deployment or withdraw unsafe services. It recommends a statutory regulator separate from the AI Security Institute. Secondary sources report that the Prime Minister has since set out principles for leading AI developers and set up a Cabinet Committee on AI. Those reports have not been confirmed against government sources.",
+    "buySideImpact": "Asset managers are not directly affected. Frontier-AI legislation, if it comes, would bear on the model vendors firms rely on, and could bring incident reporting and safety information useful for third-party risk management. Watch the government response.",
+    "keyRequirements": [
+      "Recommendation: a statutory frontier-AI regulator separate from the AI Security Institute",
+      "Recommendation: a standard framework for reporting frontier-AI incidents",
+      "Government response requested within two months"
+    ],
+    "actions": [
+      {
+        "text": "Track the government response and any frontier AI bill for effects on AI vendor contracts",
+        "owner": "Legal"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026-11-18",
+        "label": "BIS Committee report 'Guardrails for growth: AI safety and security' published",
+        "confirmed": true
+      },
+      {
+        "date": "2027-01-18",
+        "label": "Government response due (about two months after the report; indicative)",
+        "confirmed": false
+      }
+    ],
+    "sourceUrl": "https://publications.parliament.uk/pa/cm5902/cmselect/cmbeis/689/report.html",
+    "sourceLabel": "UK Parliament",
+    "confidence": "medium",
+    "lastUpdated": "2027-01-01"
+  },
+  {
+    "id": "eu-ai-act-fria-template",
+    "market": "eu",
+    "title": "AI Office draft template for Fundamental Rights Impact Assessments (AI Act Art. 27)",
+    "officialTitle": "Draft template and explanatory notice for the fundamental rights impact assessment under Article 27 of Regulation (EU) 2024/1689",
+    "regulator": "European Commission (AI Office)",
+    "instrumentType": "consultation",
+    "status": "consultation",
+    "datePublished": "2026-11-16",
+    "effectiveDate": null,
+    "latestUpdate": "On 16 Nov 2026 the AI Office published a draft FRIA template and explanatory notice for feedback. Feedback closes on 15 Jan 2027. Deployers covered by Art. 27 must carry out FRIAs once the Annex III high-risk obligations apply on 2 Dec 2027.",
+    "impact": "low",
+    "applicability": "indirect",
+    "themes": [
+      "governance",
+      "model_risk"
+    ],
+    "summary": "Art. 27(5) requires the AI Office to provide a template questionnaire for fundamental rights impact assessments. The draft, prepared with input from the EU Fundamental Rights Agency, sets out a standard format for describing the deployer's process, the affected groups, the risks of harm, the human oversight measures and the mitigation steps. Art. 27 covers deployers that are public bodies or private entities providing public services, and deployers of Annex III point 5(b) credit-scoring and 5(c) life and health insurance pricing systems. The draft has not been adopted. This is from search results; the Commission site could not be read directly.",
+    "buySideImpact": "Most asset managers are not FRIA deployers. Group entities that do credit scoring or life or health insurance pricing may be covered. The template is still a useful model for internal AI impact assessments and for assessing high-risk AI vendors.",
+    "keyRequirements": [
+      "Standard FRIA format for covered deployers under Art. 27 (process, affected persons, risks, human oversight, mitigation)",
+      "Covered deployers must notify the market surveillance authority of the results",
+      "Applies when Annex III high-risk obligations apply (2 Dec 2027 after the Digital Omnibus deferral)"
+    ],
+    "actions": [
+      {
+        "text": "Check whether any group entity deploys Annex III 5(b) or 5(c) systems and would need a FRIA",
+        "owner": "Legal"
+      },
+      {
+        "text": "Consider using the draft template as a reference for internal AI impact assessments",
+        "owner": "Risk"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026-11-16",
+        "label": "Draft FRIA template published for feedback",
+        "confirmed": true
+      },
+      {
+        "date": "2027-01-15",
+        "label": "Feedback on draft template closes",
+        "confirmed": true
+      },
+      {
+        "date": "2027-12-02",
+        "label": "Annex III high-risk obligations, including Art. 27 FRIA, apply",
+        "confirmed": true
+      }
+    ],
+    "sourceUrl": "https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act",
+    "sourceLabel": "European Commission",
+    "confidence": "medium",
+    "lastUpdated": "2027-01-01"
+  },
+  {
+    "id": "global-g20-doral-declaration-ai",
+    "market": "global",
+    "title": "G20 Miami leaders' declaration on AI; UK 2027 presidency prioritises 'trusted AI'",
+    "officialTitle": "G20 Leaders' Declaration, Miami summit (Doral Declaration), 14–15 December 2026",
+    "regulator": "G20",
+    "instrumentType": "statement",
+    "status": "guidance",
+    "datePublished": "2026-12-15",
+    "effectiveDate": null,
+    "latestUpdate": "The G20 leaders' declaration from the Miami summit (14–15 Dec 2026) commits to safe, secure and trustworthy AI adoption and flags AI-related cyber risks. It is voluntary and sets no deadlines. The UK took over the 2027 presidency and has reportedly named trusted AI as one of its priorities. Full priorities are expected early in 2027.",
+    "impact": "low",
+    "applicability": "monitor",
+    "themes": [
+      "governance",
+      "cyber_resilience"
+    ],
+    "summary": "The declaration is voluntary: it creates no binding guardrails, no oversight body and no deadlines. It reportedly uses 'Super Intelligence (SI)' in place of 'AI', in line with the US presidency's terminology. Reports say it was released without Brazil's endorsement. Under the UK presidency, the finance track is reported to prioritise supporting AI adoption while managing its risks, with the leaders' summit in Manchester on 27–28 Nov 2027. These points come from search results; the declaration text was not read directly.",
+    "buySideImpact": "The declaration imposes no direct obligations. The G20 agenda shapes FSB and IOSCO work, so the UK presidency's trusted-AI priority signals the likely direction of 2027 standard-setter outputs on AI in finance, including AI-related cyber and financial-stability risk.",
+    "keyRequirements": [
+      "Voluntary commitment to safe, secure and trustworthy AI adoption; no binding measures",
+      "Flags AI-related cyber risks"
+    ],
+    "actions": [
+      {
+        "text": "Watch UK G20 presidency finance-track priorities for FSB/IOSCO AI deliverables in 2027",
+        "owner": "Compliance"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026-12-15",
+        "label": "G20 Miami summit concludes; leaders' declaration released",
+        "confirmed": true
+      },
+      {
+        "date": "2027-11-27",
+        "label": "G20 leaders' summit, Manchester (UK presidency; reported)",
+        "confirmed": false
+      }
+    ],
+    "sourceUrl": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/",
+    "sourceLabel": "Council of the EU (meeting page)",
+    "confidence": "low",
+    "lastUpdated": "2027-01-01"
+  },
+  {
+    "id": "global-bis-bulletin-ai-buildout-funding",
+    "market": "global",
+    "title": "BIS Bulletin 143: who is funding the AI build-out and who bears the risk",
+    "officialTitle": "BIS Bulletin No 143: Who is funding the AI build-out and who bears the risk?",
+    "regulator": "Bank for International Settlements (BIS)",
+    "instrumentType": "report",
+    "status": "guidance",
+    "datePublished": "2026-12-16",
+    "effectiveDate": null,
+    "latestUpdate": "On 16 Dec 2026 the BIS published research estimating who holds AI-related debt. Banks and private credit funds hold about 30%, insurers 18% and investment funds 16%, and more than a sixth cannot be traced to a holder. It warns that intermediation chains hide who ultimately bears the risk.",
+    "impact": "low",
+    "applicability": "monitor",
+    "themes": [
+      "investment_process",
+      "trading_markets"
+    ],
+    "summary": "The bulletin maps the financing of AI infrastructure (data centres, chips, power) across bonds, loans and private credit. It finds that a large part of AI-related debt is held by non-banks, including investment funds and private credit, and that a significant share cannot be traced. It argues this opacity makes it hard to judge where losses would fall in a correction. It is research and creates no requirements. The figures come from search-result summaries; bis.org could not be read directly.",
+    "buySideImpact": "This is relevant to credit, private-credit and multi-asset managers with exposure to AI capex financing. It points to likely future financial-stability monitoring by the FSB and by national regulators of fund exposures to AI-related debt and their liquidity and valuation risk.",
+    "keyRequirements": [
+      "None (research publication)"
+    ],
+    "actions": [
+      {
+        "text": "Review portfolio concentration in AI infrastructure debt (data centres, hyperscaler bonds, private credit) against risk limits",
+        "owner": "Investment"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026-12-16",
+        "label": "BIS Bulletin 143 published",
+        "confirmed": true
+      }
+    ],
+    "sourceUrl": "https://www.bis.org/publications/bulletin-143-who-funding-ai-build-out-and-who-bears-risk",
+    "sourceLabel": "BIS",
+    "confidence": "medium",
+    "lastUpdated": "2027-01-01"
+  },
+  {
+    "id": "cn-draft-ai-law",
+    "market": "cn",
+    "title": "Draft Artificial Intelligence Law of the PRC: first reading at NPC Standing Committee",
+    "officialTitle": "中华人民共和国人工智能法（草案） (Draft Artificial Intelligence Law of the People's Republic of China)",
+    "regulator": "NPC Standing Committee (submitted by the State Council)",
+    "instrumentType": "legislation",
+    "status": "proposed",
+    "datePublished": "2026-12-28",
+    "effectiveDate": null,
+    "latestUpdate": "On 28 Dec 2026 the draft AI Law was submitted for first reading at the 26th session of the 14th NPC Standing Committee. Minister of Justice He Rong gave the explanation. The draft has 6 chapters and 81 articles. The full text had not been published for public comment as of 1 Jan 2027.",
+    "impact": "high",
+    "applicability": "monitor",
+    "themes": [
+      "governance",
+      "model_risk",
+      "genai",
+      "data_privacy"
+    ],
+    "summary": "China's first comprehensive AI statute, submitted by the State Council. State media report chapters on general provisions, promoting development, strengthening governance, international cooperation and legal liability. The draft sets up an AI coordination mechanism and a tiered, category-based governance approach with dynamic supervision. Detailed provisions, including any obligations on deployers, are not yet known because the text has not been released. Laws usually go through three readings before adoption. This is based on Xinhua and Ministry of Justice reports found through search; NPC sites could not be read directly.",
+    "buySideImpact": "The law would sit above the sector rules already tracked (CAC generative AI measures, CSRC, NFRA and AMAC rules). Managers with onshore fund management companies, WFOEs or QFII/RQFII operations should watch whether deployer duties reach financial institutions. It could also change the compliance position of AI vendors serving Chinese operations.",
+    "keyRequirements": [
+      "Draft of 6 chapters and 81 articles; full text not yet published",
+      "National AI coordination mechanism; tiered, category-based governance with dynamic supervision",
+      "Chapters on development promotion, governance, international cooperation and legal liability"
+    ],
+    "actions": [
+      {
+        "text": "Obtain and review the draft text when it is published for public comment, focusing on deployer obligations",
+        "owner": "Legal"
+      },
+      {
+        "text": "Map AI use at China-based entities so gaps can be assessed quickly once provisions are known",
+        "owner": "Compliance"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026-11-03",
+        "label": "NDRC says China will accelerate comprehensive AI legislation",
+        "confirmed": true
+      },
+      {
+        "date": "2026-12-28",
+        "label": "First reading at the 26th session of the 14th NPC Standing Committee",
+        "confirmed": true
+      }
+    ],
+    "sourceUrl": "https://www.news.cn/20261228/f895464153e04f6c82c9b9446caace8a/c.html",
+    "sourceLabel": "Xinhua",
+    "confidence": "medium",
+    "lastUpdated": "2027-01-01"
+  },
+  {
+    "id": "cn-csrc-foundation-model-selection-standard",
+    "market": "cn",
+    "title": "CSRC industry standard on selecting and evaluating foundation models (JR/T 0357—2026)",
+    "officialTitle": "证券期货业基础大模型选型评估指引 (Guidelines for Selection and Evaluation of Foundation Large Models in the Securities and Futures Industry), JR/T 0357—2026",
+    "regulator": "CSRC",
+    "instrumentType": "framework",
+    "status": "in_force",
+    "datePublished": "2026-10-26",
+    "effectiveDate": "2026-10-26",
+    "latestUpdate": "Earlier refreshes missed this. CSRC Announcement No. 13 issued a recommended financial industry standard on selecting and evaluating foundation models, effective on publication. It was reportedly listed around 26 Oct 2026. The standard number and date come from search results and should be checked against the CSRC announcement.",
+    "impact": "medium",
+    "applicability": "direct",
+    "themes": [
+      "model_risk",
+      "third_party",
+      "genai",
+      "governance"
+    ],
+    "summary": "A recommended (non-mandatory) industry standard for securities and futures institutions, including fund management companies, choosing foundation large models. It sets evaluation factors in six areas: compliance, data, algorithms, modality, security and operational support. It refers to the Interim Measures for Generative AI Services. It was issued with two other industry standards under CSRC Announcement No. 13. CSRC sites could not be read directly, so these details come from search results.",
+    "buySideImpact": "Onshore fund managers and other CSRC-licensed firms have a reference framework for LLM procurement and due diligence. It is likely to shape supervisory expectations ahead of the planned CSRC opinions on AI use (see cn-csrc-ai-securities-futures-opinions). It is also a useful benchmark for global managers' vendor assessments of models used in China.",
+    "keyRequirements": [
+      "Evaluate candidate foundation models on compliance, data, algorithms, modality, security and operational support",
+      "Recommended industry standard (JR/T), effective on publication",
+      "Aligns with the Interim Measures for Generative AI Services (model filing regime)"
+    ],
+    "actions": [
+      {
+        "text": "Compare onshore LLM selection and due-diligence processes with the standard's six evaluation areas",
+        "owner": "Technology"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026-10-26",
+        "label": "CSRC Announcement No. 13 issues JR/T 0357—2026 (reported date)",
+        "confirmed": false
+      }
+    ],
+    "sourceUrl": "https://www.csrc.gov.cn/csrc/c101954/c7667691/content.shtml",
+    "sourceLabel": "CSRC",
+    "confidence": "low",
+    "lastUpdated": "2027-01-01"
   }
 ]
